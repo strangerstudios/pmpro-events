@@ -269,8 +269,68 @@ class PMProEvents_Event_Registration {
 			'limit'    => 1,
 		) );
 
-		// Check capacity. A capacity of 0 means unlimited.
-		if ( empty( $args['bypass_capacity'] ) && $event->is_full() ) {
+		// The capacity check and the write happen under a per-event MySQL advisory
+		// lock, so two members registering at the same moment can't both take the
+		// last seat. A capacity of 0 means unlimited, so there is nothing to check or lock.
+		$check_capacity = empty( $args['bypass_capacity'] ) && $event->get_capacity();
+		$got_lock       = null;
+		$lock_name      = '';
+
+		/** This filter is documented in paid-memberships-pro/services/class-pmpro-stripe-webhook-handler.php */
+		if ( $check_capacity && apply_filters( 'pmpro_use_advisory_locks', true ) ) {
+			// Lock names are shared across the whole MySQL server, so the name includes
+			// a hash of the database name and table prefix to keep sites on a shared server apart.
+			$lock_name = 'pmpro_events_registration_' . substr( md5( $wpdb->dbname . $wpdb->prefix ), 0, 12 ) . '_' . $event_id;
+			$got_lock  = $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK( %s, 5 )', $lock_name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Advisory lock.
+
+			// '0' means another registration for this event held the lock for the whole wait.
+			// Any value other than '0' or '1' means locks aren't available here, so carry on without one.
+			if ( '0' === $got_lock ) {
+				return false;
+			}
+		}
+
+		$registration = false;
+		$is_full      = false;
+
+		try {
+			$is_full = $check_capacity && $event->is_full();
+
+			if ( ! $is_full && ! empty( $cancelled ) ) {
+				if ( $cancelled[0]->update_status( 'active' ) ) {
+					$registration = $cancelled[0];
+				}
+			} elseif ( ! $is_full ) {
+				$wpdb->insert(
+					$wpdb->pmpro_event_registrations,
+					array(
+						'event_id'      => $event_id,
+						'user_id'       => $user_id,
+						'status'        => 'active',
+						'registered_at' => current_time( 'mysql', true ),
+					),
+					array(
+						'%d',
+						'%d',
+						'%s',
+						'%s',
+					)
+				);
+
+				// The insert can fail if a row was created for this event and user
+				// between our lookup above and this write.
+				if ( ! empty( $wpdb->insert_id ) ) {
+					$registration = new self( $wpdb->insert_id );
+				}
+			}
+		} finally {
+			// Release on every exit path, including an exception from a status update hook.
+			if ( '1' === $got_lock ) {
+				$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK( %s )', $lock_name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Advisory lock.
+			}
+		}
+
+		if ( $is_full ) {
 			/**
 			 * Fires when a user tries to register for an event that is at capacity.
 			 *
@@ -283,35 +343,8 @@ class PMProEvents_Event_Registration {
 			return false;
 		}
 
-		if ( ! empty( $cancelled ) ) {
-			$registration = $cancelled[0];
-			if ( ! $registration->update_status( 'active' ) ) {
-				return false;
-			}
-		} else {
-			$wpdb->insert(
-				$wpdb->pmpro_event_registrations,
-				array(
-					'event_id'      => $event_id,
-					'user_id'       => $user_id,
-					'status'        => 'active',
-					'registered_at' => current_time( 'mysql', true ),
-				),
-				array(
-					'%d',
-					'%d',
-					'%s',
-					'%s',
-				)
-			);
-
-			// The insert can fail if a row was created for this event and user
-			// between our lookup above and this write.
-			if ( empty( $wpdb->insert_id ) ) {
-				return false;
-			}
-
-			$registration = new self( $wpdb->insert_id );
+		if ( empty( $registration ) ) {
+			return false;
 		}
 
 		/**
@@ -397,6 +430,11 @@ class PMProEvents_Event_Registration {
 	 * @return bool Whether the registration was cancelled.
 	 */
 	public function cancel() {
+		// Already cancelled, so there is nothing to do and the cancellation emails shouldn't go out again.
+		if ( 'cancelled' === $this->status ) {
+			return true;
+		}
+
 		if ( ! $this->update_status( 'cancelled' ) ) {
 			return false;
 		}

@@ -299,7 +299,7 @@ function pmpro_events_download_ics() {
 
 	$event = new PMProEvents_Event( $event_id );
 
-	if ( ! $event->exists() ) {
+	if ( ! $event->exists() || 'publish' !== get_post_status( $event_id ) ) {
 		wp_die( esc_html__( 'Event not found.', 'pmpro-events' ), '', array( 'response' => 404 ) );
 	}
 

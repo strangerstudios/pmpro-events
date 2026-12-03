@@ -1,7 +1,7 @@
 === Members-Only Events for Paid Memberships Pro ===
 Contributors: strangerstudios, paidmembershipspro
 Tags: calendar, events, private event, tickets, paid memberships pro
-Requires at least: 6.0
+Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.2
 Stable tag: 2.0

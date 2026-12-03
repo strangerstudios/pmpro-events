@@ -88,8 +88,8 @@ function pmpro_events_handle_register() {
 	$registration = PMProEvents_Event_Registration::create( $event_id, get_current_user_id() );
 
 	if ( empty( $registration ) ) {
-		// create() re-checks capacity, so a failure here is most likely a race
-		// for the last seat. Re-count to see whether that is what happened.
+		// create() re-checks capacity under a lock, so a failure here is most likely
+		// another member taking the last seat first. Re-count to see whether that is what happened.
 		$event->flush_registration_count();
 		pmpro_events_redirect_to_event( $event_id, $event->is_full() ? 'full' : 'error' );
 	}
