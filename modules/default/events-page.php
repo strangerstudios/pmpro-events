@@ -43,12 +43,24 @@ function pmpro_events_get_events_page_id() {
  *
  * @since TBD
  *
- * @return string The archive slug.
+ * @return string|false The archive slug, or false for no archive.
  */
 function pmpro_events_get_archive_slug() {
 	$page_id = pmpro_events_get_events_page_id();
 
-	return empty( $page_id ) ? 'events' : get_page_uri( $page_id );
+	if ( ! empty( $page_id ) ) {
+		return get_page_uri( $page_id );
+	}
+
+	// Archive rules come before page rules, so an archive at /events/ would hide a
+	// page the site already has there. Leave that page alone until it is assigned
+	// as the Events page.
+	$page = get_page_by_path( 'events' );
+	if ( ! empty( $page ) && 'publish' === $page->post_status ) {
+		return false;
+	}
+
+	return 'events';
 }
 
 /**
