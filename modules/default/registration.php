@@ -81,6 +81,11 @@ function pmpro_events_handle_register() {
 		pmpro_events_redirect_to_event( $event_id, 'no_access' );
 	}
 
+	// Already registered, such as the second request from a double-click.
+	if ( ! empty( $event->get_registration_for_user() ) ) {
+		pmpro_events_redirect_to_event( $event_id, 'registered' );
+	}
+
 	if ( $event->is_full() ) {
 		pmpro_events_redirect_to_event( $event_id, 'full' );
 	}
@@ -88,6 +93,12 @@ function pmpro_events_handle_register() {
 	$registration = PMProEvents_Event_Registration::create( $event_id, get_current_user_id() );
 
 	if ( empty( $registration ) ) {
+		// When a double-click sends two requests at once, only one can create the
+		// registration. The member is still registered, so say so instead of an error.
+		if ( ! empty( $event->get_registration_for_user() ) ) {
+			pmpro_events_redirect_to_event( $event_id, 'registered' );
+		}
+
 		// create() re-checks capacity under a lock, so a failure here is most likely
 		// another member taking the last seat first. Re-count to see whether that is what happened.
 		$event->flush_registration_count();
@@ -122,6 +133,12 @@ function pmpro_events_handle_cancel() {
 	$registration = $event->exists() ? $event->get_registration_for_user() : null;
 
 	if ( empty( $registration ) || ! $registration->cancel() ) {
+		// The cancel form is only shown to registered members, so no active registration
+		// here means another request (such as a double-click) already cancelled it.
+		if ( $event->exists() && empty( $event->get_registration_for_user() ) ) {
+			pmpro_events_redirect_to_event( $event_id, 'cancelled' );
+		}
+
 		pmpro_events_redirect_to_event( $event_id, 'error' );
 	}
 

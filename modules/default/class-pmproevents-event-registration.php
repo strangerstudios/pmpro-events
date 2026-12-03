@@ -390,15 +390,21 @@ class PMProEvents_Event_Registration {
 			$formats[]             = '%s';
 		}
 
+		// Only update the row if it still has the status this object loaded. When two
+		// requests change the same registration at once (a double-click), the second
+		// changes nothing and returns false here, so its hooks and emails don't fire again.
 		$updated = $wpdb->update(
 			$wpdb->pmpro_event_registrations,
 			$data,
-			array( 'id' => $this->id ),
+			array(
+				'id'     => $this->id,
+				'status' => $this->status,
+			),
 			$formats,
-			array( '%d' )
+			array( '%d', '%s' )
 		);
 
-		if ( false === $updated ) {
+		if ( empty( $updated ) ) {
 			return false;
 		}
 
