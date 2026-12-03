@@ -167,6 +167,23 @@ function pmpro_events_activation_hook() {
 register_activation_hook( PMPRO_EVENTS_BASENAME, 'pmpro_events_activation_hook' );
 
 /**
+ * Runs when the plugin is deactivated.
+ *
+ * The stored rewrite rules include the event post type and archive, which are
+ * no longer registered once the plugin is off. Delete them so WordPress
+ * rebuilds the rules without the event URLs on the next request.
+ *
+ * @since 2.0
+ */
+function pmpro_events_deactivation_hook() {
+	delete_option( 'rewrite_rules' );
+
+	// Make sure the event rules are rebuilt if the plugin is activated again.
+	delete_option( 'pmpro_events_rewrite_state' );
+}
+register_deactivation_hook( PMPRO_EVENTS_BASENAME, 'pmpro_events_deactivation_hook' );
+
+/**
  * Show a notice on activation.
  * @since 1.0
  */

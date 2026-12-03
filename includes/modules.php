@@ -163,6 +163,13 @@ function pmpro_events_is_module_active( $module ) {
 		return pmpro_events_is_module_detected( $module );
 	}
 
+	// The built-in module and the third-party events plugins use the same event
+	// URLs, so running both breaks one of them. Defer to the third-party plugin
+	// while one is active. The saved setting is kept for when it is removed.
+	if ( 'default' === $module && pmpro_events_has_third_party_module() ) {
+		return false;
+	}
+
 	$active = get_option( 'pmpro_events_modules', array() );
 
 	return is_array( $active ) && in_array( $module, $active, true );

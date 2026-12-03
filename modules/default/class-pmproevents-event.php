@@ -269,6 +269,20 @@ class PMProEvents_Event {
 	}
 
 	/**
+	 * Get the event title as plain text, for calendar invites and emails.
+	 *
+	 * get_title() is formatted for HTML, so apostrophes, quotes and ampersands
+	 * come back as entities like &#8217; and &#038;.
+	 *
+	 * @since 2.0
+	 *
+	 * @return string The event title as plain text.
+	 */
+	public function get_title_text() {
+		return trim( wp_strip_all_tags( html_entity_decode( $this->get_title(), ENT_QUOTES, 'UTF-8' ) ) );
+	}
+
+	/**
 	 * Get the event permalink.
 	 *
 	 * @since 2.0
@@ -293,7 +307,8 @@ class PMProEvents_Event {
 
 		$excerpt = has_excerpt( $this->id ) ? get_the_excerpt( $this->id ) : $this->post->post_content;
 
-		return trim( wp_strip_all_tags( strip_shortcodes( $excerpt ) ) );
+		// Calendar invites are plain text, so decode entities like &amp; that the editor saves in the content.
+		return trim( wp_strip_all_tags( html_entity_decode( strip_shortcodes( $excerpt ), ENT_QUOTES, 'UTF-8' ) ) );
 	}
 
 	/**

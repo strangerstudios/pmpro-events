@@ -39,7 +39,7 @@ Already running an events plugin? This add-on detects it and restricts those eve
 * [Sugar Calendar](https://wordpress.org/plugins/sugar-calendar-lite/)
 * [Timely All-in-One Events Calendar](https://wordpress.org/plugins/all-in-one-event-calendar/)
 
-Detected plugins are shown under Memberships > Events. When one is found on activation, the built-in module stays off so nothing about your existing setup changes.
+Detected plugins are shown under Memberships > Events. While one is active, the built-in module stays off so nothing about your existing setup changes.
 
 = Hide Event Details From Non-Members =
 
@@ -151,7 +151,7 @@ Please visit our premium support site at [https://www.paidmembershipspro.com](ht
 * ENHANCEMENT: The single event template now uses Paid Memberships Pro's card, button, and message styles, so events match the site's chosen style variation.
 * ENHANCEMENT: Added a block template for single events so block themes don't render post meta that doesn't apply to an event.
 * ENHANCEMENT: Added Start Date, Capacity, and Registrations columns to the Events admin list, with sorting by start date.
-* ENHANCEMENT: The built-in module stays off on activation when a supported third-party events plugin is detected.
+* ENHANCEMENT: The built-in module stays off when updating from 1.x and while a supported third-party events plugin is active, since both use the same event URLs. It can be turned on under Memberships > Events.
 
 = 1.6.2 - 2026-11-11 =
 * SECURITY: Restricted event details (description, venue, organizer, cost and tickets) are now hidden from non-members in The Events Calendar's REST APIs, structured data, iCal exports and calendar views. Thanks to @kta1kri for reporting. #86 (@dparker1005)

@@ -66,14 +66,15 @@ function pmpro_events_check_for_upgrades() {
 	// Autoloaded, since this check runs on every admin request.
 	update_option( 'pmpro_events_db_version', PMPRO_EVENTS_VERSION, true );
 
-	// Make sure a site upgrading from an earlier version has a module configuration.
-	pmpro_events_set_default_modules();
+	// A site updating from 1.x has no module configuration yet. It was already
+	// working without the built-in module, so leave that off rather than adding
+	// a new post type and taking over the site's /events/ URL. It can be turned
+	// on under Memberships > Events. New installs set this on activation instead.
+	add_option( 'pmpro_events_modules', array(), '', 'no' );
 }
 
-// Check if the DB needs to be upgraded. This may set the default module
-// configuration, which reads the translated module registry, so it runs on
-// init rather than plugins_loaded. It is hooked before the module loader in
-// pmpro-events.php so that it runs first at the same priority.
+// Check if the DB needs to be upgraded. It is hooked before the module loader
+// in pmpro-events.php so that it runs first at the same priority.
 if ( is_admin() || defined( 'WP_CLI' ) ) {
 	add_action( 'init', 'pmpro_events_check_for_upgrades', 0 );
 }

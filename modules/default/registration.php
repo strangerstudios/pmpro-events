@@ -71,8 +71,8 @@ function pmpro_events_handle_register() {
 
 	$event = new PMProEvents_Event( $event_id );
 
-	// The event has to exist, be open for registration, and not be over.
-	if ( ! $event->exists() || ! $event->has_registration() || $event->has_passed() ) {
+	// The event has to exist, be published and open for registration, and not be over.
+	if ( ! $event->exists() || 'publish' !== get_post_status( $event_id ) || ! $event->has_registration() || $event->has_passed() ) {
 		pmpro_events_redirect_to_event( $event_id, 'error' );
 	}
 

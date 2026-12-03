@@ -97,18 +97,14 @@ class PMProEvents_Email_Template_Cancellation extends PMPro_Email_Template {
 	public static function get_default_body() {
 		if ( ! class_exists( 'PMPro_Liquid_Renderer' ) ) {
 			// Running a version of PMPro before liquid email rendering was available.
-			return wp_kses_post( __( '<p>Hi !!header_name!!,</p>
-
-<p>Your registration for <strong>!!pmpro_events_event_title!!</strong> on !!pmpro_events_event_date!! has been cancelled, and your spot has been released.</p>
+			return wp_kses_post( __( '<p>Your registration for <strong>!!pmpro_events_event_title!!</strong> on !!pmpro_events_event_date!! has been cancelled, and your spot has been released.</p>
 
 <p>If this was a mistake, you can register again from the !!pmpro_events_event_title!! page.</p>
 
 <p>!!pmpro_events_event_link!!</p>', 'pmpro-events' ) );
 		}
 
-		return wp_kses_post( __( '<p>Hi {{ header_name }},</p>
-
-<p>Your registration for <strong>{{ pmpro_events_event_title }}</strong> on {{ pmpro_events_event_date }} has been cancelled, and your spot has been released.</p>
+		return wp_kses_post( __( '<p>Your registration for <strong>{{ pmpro_events_event_title }}</strong> on {{ pmpro_events_event_date }} has been cancelled, and your spot has been released.</p>
 
 <p>If this was a mistake, you can register again from the {{ pmpro_events_event_title }} page.</p>
 
