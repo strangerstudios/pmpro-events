@@ -180,7 +180,7 @@ function pmpro_events_get_ics_event_lines( $event, $sequence = 0 ) {
 		$lines[] = 'DTEND:' . $end_utc->format( 'Ymd\THis\Z' );
 	}
 
-	$lines[] = 'SUMMARY:' . pmpro_events_ics_escape( $event->get_title() );
+	$lines[] = 'SUMMARY:' . pmpro_events_ics_escape( $event->get_title_text() );
 
 	if ( ! empty( $description ) ) {
 		$lines[] = 'DESCRIPTION:' . pmpro_events_ics_escape( $description );
@@ -299,7 +299,7 @@ function pmpro_events_download_ics() {
 
 	$event = new PMProEvents_Event( $event_id );
 
-	if ( ! $event->exists() ) {
+	if ( ! $event->exists() || 'publish' !== get_post_status( $event_id ) ) {
 		wp_die( esc_html__( 'Event not found.', 'pmpro-events' ), '', array( 'response' => 404 ) );
 	}
 
@@ -356,7 +356,7 @@ function pmpro_events_get_add_to_calendar_links( $event ) {
 	$start_utc->setTimezone( new DateTimeZone( 'UTC' ) );
 	$end_utc->setTimezone( new DateTimeZone( 'UTC' ) );
 
-	$title       = $event->get_title();
+	$title       = $event->get_title_text();
 	$description = $event->get_description();
 	$location    = $event->is_virtual() ? $event->virtual_url : $event->get_location_summary();
 

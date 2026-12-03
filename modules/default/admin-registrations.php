@@ -13,15 +13,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Get the capability required to view and manage registrations.
  *
- * Managing other people's registrations is a member-management task, so it sits
- * above the bar for simply editing an event.
+ * Managing other people's registrations is a member-management task, and the
+ * screens search all users and export their emails, so it uses the same
+ * capability as PMPro's Members List rather than the bar for editing an event.
  *
  * @since 2.0
  *
  * @return string The capability.
  */
 function pmpro_events_get_registrations_capability() {
-	return apply_filters( 'pmpro_events_registrations_capability', 'edit_others_posts' );
+	return apply_filters( 'pmpro_events_registrations_capability', 'pmpro_memberslist' );
 }
 
 /**

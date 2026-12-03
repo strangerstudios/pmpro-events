@@ -97,9 +97,7 @@ class PMProEvents_Email_Template_Registration extends PMPro_Email_Template {
 	public static function get_default_body() {
 		if ( ! class_exists( 'PMPro_Liquid_Renderer' ) ) {
 			// Running a version of PMPro before liquid email rendering was available.
-			return wp_kses_post( __( '<p>Hi !!header_name!!,</p>
-
-<p>You\'re registered for <strong>!!pmpro_events_event_title!!</strong>. Here are the details:</p>
+			return wp_kses_post( __( '<p>You\'re registered for <strong>!!pmpro_events_event_title!!</strong>. Here are the details:</p>
 
 <p><strong>When:</strong> !!pmpro_events_event_date!!<br />
 <strong>Where:</strong> !!pmpro_events_event_location!!</p>
@@ -109,9 +107,7 @@ class PMProEvents_Email_Template_Registration extends PMPro_Email_Template {
 <p>If you can no longer attend, you can cancel your registration from the !!pmpro_events_event_title!! page.</p>', 'pmpro-events' ) );
 		}
 
-		return wp_kses_post( __( '<p>Hi {{ header_name }},</p>
-
-<p>You\'re registered for <strong>{{ pmpro_events_event_title }}</strong>. Here are the details:</p>
+		return wp_kses_post( __( '<p>You\'re registered for <strong>{{ pmpro_events_event_title }}</strong>. Here are the details:</p>
 
 <p><strong>When:</strong> {{ pmpro_events_event_date }}<br />
 <strong>Where:</strong> {{ pmpro_events_event_location }}</p>

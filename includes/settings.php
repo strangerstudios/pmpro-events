@@ -39,11 +39,22 @@ function pmpro_events_save_settings() {
 
 	check_admin_referer( 'pmpro_events_settings', 'pmpro_events_settings_nonce' );
 
-	// Only toggleable modules can be changed from this page.
+	// Only toggleable modules can be changed from this page. The Default module
+	// can't be changed while a third-party events plugin is active, so keep its
+	// saved setting then.
 	$active = array();
+	$saved = get_option( 'pmpro_events_modules', array() );
 	$submitted = isset( $_POST['pmpro_events_modules'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['pmpro_events_modules'] ) ) : array();
 	foreach ( pmpro_events_get_modules() as $module => $data ) {
-		if ( ! empty( $data['toggleable'] ) && in_array( $module, $submitted, true ) ) {
+		if ( empty( $data['toggleable'] ) ) {
+			continue;
+		}
+
+		if ( 'default' === $module && pmpro_events_has_third_party_module() ) {
+			if ( is_array( $saved ) && in_array( $module, $saved, true ) ) {
+				$active[] = $module;
+			}
+		} elseif ( in_array( $module, $submitted, true ) ) {
 			$active[] = $module;
 		}
 	}
@@ -127,7 +138,23 @@ function pmpro_events_settings_page() {
 							<tr>
 								<td><strong><?php echo esc_html( $data['name'] ); ?></strong></td>
 								<td>
-									<?php if ( ! empty( $data['toggleable'] ) ) { ?>
+									<?php
+									if ( 'default' === $module && pmpro_events_has_third_party_module() ) {
+										$pmpro_events_detected = array();
+										foreach ( $modules as $pmpro_events_other => $pmpro_events_other_data ) {
+											if ( pmpro_events_is_module_detected( $pmpro_events_other ) ) {
+												$pmpro_events_detected[] = $pmpro_events_other_data['name'];
+											}
+										}
+										?>
+										<span class="pmpro_tag pmpro_tag-alert"><?php esc_html_e( 'Off', 'pmpro-events' ); ?></span>
+										<p class="description">
+											<?php
+											/* translators: %s: the names of the active events plugins, e.g. "The Events Calendar". */
+											printf( esc_html__( 'The built-in events module is off while %s is active, since both use the same event URLs. Deactivate it to use the built-in module.', 'pmpro-events' ), esc_html( implode( ', ', $pmpro_events_detected ) ) );
+											?>
+										</p>
+									<?php } elseif ( ! empty( $data['toggleable'] ) ) { ?>
 										<label>
 											<input type="checkbox" name="pmpro_events_modules[]" value="<?php echo esc_attr( $module ); ?>" <?php checked( pmpro_events_is_module_active( $module ) ); ?> />
 											<?php esc_html_e( 'Enabled', 'pmpro-events' ); ?>

@@ -106,7 +106,7 @@ function pmpro_events_get_email_variables( $event ) {
 	$meeting_url = $event->is_virtual() ? $event->virtual_url : '';
 
 	return array(
-		'pmpro_events_event_title'       => $event->get_title(),
+		'pmpro_events_event_title'       => $event->get_title_text(),
 		'pmpro_events_event_date'        => empty( $date ) ? '' : $date,
 		'pmpro_events_event_location'    => empty( $location ) ? '' : $location,
 		'pmpro_events_event_url'         => $event->get_permalink(),
