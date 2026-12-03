@@ -57,6 +57,19 @@ function pmpro_events_get_modules() {
 		),
 	);
 
+	/**
+	 * Filter the registered modules.
+	 *
+	 * The detect callbacks decide whether the built-in module defers to a
+	 * third-party events plugin and what the settings page shows. They don't
+	 * control whether the bundled third-party integrations load: those load on
+	 * plugins_loaded, before this filter can run without loading translations
+	 * too early.
+	 *
+	 * @since 2.0
+	 *
+	 * @param array $modules The registered modules, keyed by slug.
+	 */
 	return apply_filters( 'pmpro_events_modules', $modules );
 }
 

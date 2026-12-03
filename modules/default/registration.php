@@ -129,8 +129,14 @@ function pmpro_events_handle_cancel() {
 		pmpro_events_redirect_to_event( $event_id, 'error' );
 	}
 
-	$event        = new PMProEvents_Event( $event_id );
-	$registration = $event->exists() ? $event->get_registration_for_user() : null;
+	$event = new PMProEvents_Event( $event_id );
+
+	// Past events keep their attendance record.
+	if ( ! $event->exists() || $event->has_passed() ) {
+		pmpro_events_redirect_to_event( $event_id, 'error' );
+	}
+
+	$registration = $event->get_registration_for_user();
 
 	if ( empty( $registration ) || ! $registration->cancel() ) {
 		// The cancel form is only shown to registered members, so no active registration
@@ -252,3 +258,34 @@ function pmpro_events_cancel_registrations_on_access_loss( $level_id, $user_id )
 	}
 }
 add_action( 'pmpro_after_change_membership_level', 'pmpro_events_cancel_registrations_on_access_loss', 10, 2 );
+
+/**
+ * Give back the seats a user was holding when their account is deleted.
+ *
+ * Registrations for upcoming events are cancelled so they stop counting toward
+ * capacity. Past registrations are kept as the attendance record, the same way
+ * PMPro keeps membership history by default. The status is changed directly
+ * rather than through cancel(), so no cancellation emails go out.
+ *
+ * @since 2.0
+ *
+ * @param int $user_id The user being deleted.
+ */
+function pmpro_events_cancel_registrations_on_user_delete( $user_id ) {
+	$registrations = PMProEvents_Event_Registration::get_registrations( array(
+		'user_id' => (int) $user_id,
+		'status'  => 'active',
+	) );
+
+	foreach ( $registrations as $registration ) {
+		$event = $registration->get_event();
+
+		if ( $event->exists() && $event->has_passed() ) {
+			continue;
+		}
+
+		$registration->update_status( 'cancelled' );
+	}
+}
+add_action( 'delete_user', 'pmpro_events_cancel_registrations_on_user_delete' );
+add_action( 'wpmu_delete_user', 'pmpro_events_cancel_registrations_on_user_delete' );

@@ -611,6 +611,13 @@ function pmpro_events_get_signup_url( $event ) {
  * @return string The filtered URL.
  */
 function pmpro_events_confirmation_url( $url ) {
+	// Offsite flows like Stripe Checkout build their return URL before the order is
+	// complete. Leave those on PMPro's confirmation page, which explains that the
+	// payment is still processing.
+	if ( ! did_action( 'pmpro_after_checkout' ) ) {
+		return $url;
+	}
+
 	$event_id = isset( $_REQUEST['pmpro_events_event'] ) ? (int) $_REQUEST['pmpro_events_event'] : 0;
 
 	if ( empty( $event_id ) ) {

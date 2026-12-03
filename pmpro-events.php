@@ -29,19 +29,51 @@ require_once( PMPRO_EVENTS_DIR . '/includes/upgradecheck.php' );
 require_once( PMPRO_EVENTS_DIR . '/includes/settings.php' );
 
 /**
- * Load the files for each active module.
+ * Load the integration for each detected third-party events plugin.
  *
- * The Default module ships the native pmpro_event post type and registration
- * engine. The third-party modules are loaded when their events plugin is
- * detected, as they always have been.
- *
- * Hooked to init at priority 0 rather than plugins_loaded so that the module
- * registry's translated names don't trigger translation loading too early.
- * Every hook the modules register fires at init priority 10 or later.
+ * Hooked to plugins_loaded, as in 1.x, so that code adjusting these
+ * integrations from a theme or another plugin still runs after they load.
+ * The detect functions are called directly because the module registry
+ * translates its names, which is too early to do here.
  *
  * @since 1.0
  */
 function pmpro_events_plugin_init() {
+	$path = PMPRO_EVENTS_DIR;
+
+	// Events Manager (https://wordpress.org/plugins/events-manager/)
+	if ( pmpro_events_detect_events_manager() ) {
+		require_once( $path . '/modules/events-manager.php' );
+	}
+
+	// The Events Calendar by Modern Tribe (https://wordpress.org/plugins/the-events-calendar/)
+	if ( pmpro_events_detect_the_events_calendar() ) {
+		require_once( $path . '/modules/the-events-calendar.php' );
+	}
+
+	// All in One Event Calendar (https://wordpress.org/plugins/all-in-one-event-calendar/)
+	if ( pmpro_events_detect_all_in_one_event_calendar() ) {
+		require_once( $path . '/modules/all-in-one-event-calendar.php' );
+	}
+
+	// Sugar Calendar Lite (https://wordpress.org/plugins/sugar-calendar-lite/)
+	if ( pmpro_events_detect_sugar_calendar() ) {
+		require_once( $path . '/modules/sugar-calendar.php' );
+	}
+}
+add_action( 'plugins_loaded', 'pmpro_events_plugin_init' );
+
+/**
+ * Load the built-in events module.
+ *
+ * The Default module ships the native pmpro_event post type and registration
+ * engine. Hooked to init at priority 0 rather than plugins_loaded so that the
+ * module registry's translated names don't trigger translation loading too
+ * early. Every hook the module registers fires at init priority 10 or later.
+ *
+ * @since 2.0
+ */
+function pmpro_events_load_default_module() {
 	$path = PMPRO_EVENTS_DIR;
 
 	// Default module: the native pmpro_event post type. Its frontend output
@@ -66,28 +98,8 @@ function pmpro_events_plugin_init() {
 			require_once( $path . '/modules/default/edit-member.php' );
 		}
 	}
-
-	// Events Manager (https://wordpress.org/plugins/events-manager/)
-	if ( pmpro_events_is_module_active( 'events-manager' ) ) {
-		require_once( $path . '/modules/events-manager.php' );
-	}
-
-	// The Events Calendar by Modern Tribe (https://wordpress.org/plugins/the-events-calendar/)
-	if ( pmpro_events_is_module_active( 'the-events-calendar' ) ) {
-		require_once( $path . '/modules/the-events-calendar.php' );
-	}
-
-	// All in One Event Calendar (https://wordpress.org/plugins/all-in-one-event-calendar/)
-	if ( pmpro_events_is_module_active( 'all-in-one-event-calendar' ) ) {
-		require_once( $path . '/modules/all-in-one-event-calendar.php' );
-	}
-
-	// Sugar Calendar Lite (https://wordpress.org/plugins/sugar-calendar-lite/)
-	if ( pmpro_events_is_module_active( 'sugar-calendar' ) ) {
-		require_once( $path . '/modules/sugar-calendar.php' );
-	}
 }
-add_action( 'init', 'pmpro_events_plugin_init', 0 );
+add_action( 'init', 'pmpro_events_load_default_module', 0 );
 
 /**
  * Load Plugin Text Domain for Translations.

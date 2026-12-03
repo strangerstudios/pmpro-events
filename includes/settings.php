@@ -151,7 +151,7 @@ function pmpro_events_settings_page() {
 										<p class="description">
 											<?php
 											/* translators: %s: the names of the active events plugins, e.g. "The Events Calendar". */
-											printf( esc_html__( 'The built-in events module is off while %s is active, since both use the same event URLs. Deactivate it to use the built-in module.', 'pmpro-events' ), esc_html( implode( ', ', $pmpro_events_detected ) ) );
+											printf( esc_html__( 'The built-in events module is off while %s is active, since both use the same event URLs. Deactivate it to use the built-in module. Once it is deactivated, the built-in module goes back to your saved setting.', 'pmpro-events' ), esc_html( implode( ', ', $pmpro_events_detected ) ) );
 											?>
 										</p>
 									<?php } elseif ( ! empty( $data['toggleable'] ) ) { ?>
