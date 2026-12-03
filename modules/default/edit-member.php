@@ -96,9 +96,11 @@ function pmpro_events_get_member_registrations_html( $user_id ) {
 				<tr>
 					<td>
 						<a href="<?php echo esc_url( get_edit_post_link( $event->get_id() ) ); ?>"><?php echo esc_html( $event->get_title() ); ?></a>
-						<div class="row-actions">
-							<span><a href="<?php echo esc_url( pmpro_events_get_registrations_url( $event->get_id() ) ); ?>"><?php esc_html_e( 'Registrations', 'pmpro-events' ); ?></a></span>
-						</div>
+						<?php if ( current_user_can( pmpro_events_get_registrations_capability() ) ) { ?>
+							<div class="row-actions">
+								<span><a href="<?php echo esc_url( pmpro_events_get_registrations_url( $event->get_id() ) ); ?>"><?php esc_html_e( 'Registrations', 'pmpro-events' ); ?></a></span>
+							</div>
+						<?php } ?>
 					</td>
 					<td>
 						<?php

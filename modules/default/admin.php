@@ -91,6 +91,12 @@ function pmpro_events_manage_posts_custom_column( $column, $post_id ) {
 				? number_format_i18n( $count )
 				: sprintf( '%s / %s', number_format_i18n( $count ), number_format_i18n( $capacity ) );
 
+			// Only link to the Registrations page for users who can open it.
+			if ( ! current_user_can( pmpro_events_get_registrations_capability() ) ) {
+				echo esc_html( $label );
+				break;
+			}
+
 			printf(
 				'<a href="%s">%s</a>',
 				esc_url( pmpro_events_get_registrations_url( $post_id ) ),
@@ -156,7 +162,7 @@ function pmpro_events_row_actions( $actions, $post ) {
 		return $actions;
 	}
 
-	if ( ! get_post_meta( $post->ID, 'pmpro_event_has_registration', true ) ) {
+	if ( ! get_post_meta( $post->ID, 'pmpro_event_has_registration', true ) || ! current_user_can( pmpro_events_get_registrations_capability() ) ) {
 		return $actions;
 	}
 
