@@ -1,84 +1,1314 @@
 # Copyright (C) 2026 Paid Memberships Pro
-# This file is distributed under the same license as the Paid Memberships Pro - Events Add On plugin.
+# This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Paid Memberships Pro - Events Add On 1.6.2\n"
-"Report-Msgid-Bugs-To: info@paidmembershipspro.com\n"
-"Last-Translator: Paid Memberships Pro <info@paidmembershipspro.com>\n"
-"Language-Team: Paid Memberships Pro <info@paidmembershipspro.com>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-11T16:01:11+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: Paid Memberships Pro <info@paidmembershipspro.com>\n"
+"Last-Translator: Paid Memberships Pro <info@paidmembershipspro.com>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-07T17:37:45+00:00\n"
+"Project-Id-Version: Paid Memberships Pro - Events Add On 2.0\n"
+"Report-Msgid-Bugs-To: info@paidmembershipspro.com\n"
 "X-Domain: pmpro-events\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: pmpro-events.php
+#: pmpro-events.php:5
 msgid "Paid Memberships Pro - Events Add On"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: pmpro-events.php
+#: pmpro-events.php:7
 msgid "https://www.paidmembershipspro.com/add-ons/events-for-members-only/"
 msgstr ""
 
 #. Description of the plugin
-#: pmpro-events.php
-msgid "Offer Members-only events using PMPro and popular events plugins."
+#: pmpro-events.php:9
+msgid "Create and restrict events with PMPro, either natively or using popular events plugins."
 msgstr ""
 
 #. Author of the plugin
-#: pmpro-events.php
+#: pmpro-events.php:13
 msgid "Paid Memberships Pro"
 msgstr ""
 
 #. Author URI of the plugin
-#: pmpro-events.php
+#: pmpro-events.php:15
 msgid "https://www.paidmembershipspro.com"
 msgstr ""
 
-#: modules/all-in-one-event-calendar.php:23
+#: includes/functions.php:82
+#: includes/settings.php:233
+msgid "Event"
+msgstr ""
+
+#: includes/functions.php:83
+#: includes/settings.php:22
+#: includes/settings.php:239
+#: js/events-block.js:14
+msgid "Events"
+msgstr ""
+
+#. translators: %s: the site's timezone, e.g. "America/New_York".
+#: includes/functions.php:235
+#, php-format
+msgid "Site Default (%s)"
+msgstr ""
+
+#: includes/modules.php:34
+msgid "Default"
+msgstr ""
+
+#: includes/modules.php:39
+msgid "The Events Calendar"
+msgstr ""
+
+#: includes/modules.php:44
+msgid "Events Manager"
+msgstr ""
+
+#: includes/modules.php:49
+msgid "Sugar Calendar"
+msgstr ""
+
+#: includes/modules.php:54
+msgid "Timely All-in-One Event Calendar"
+msgstr ""
+
+#: includes/settings.php:21
+#: includes/settings.php:110
+#: modules/default/admin.php:188
+msgid "Events Settings"
+msgstr ""
+
+#: includes/settings.php:37
+msgid "You do not have permission to manage these settings."
+msgstr ""
+
+#: includes/settings.php:101
+msgid "Your settings have been updated."
+msgstr ""
+
+#: includes/settings.php:112
+msgid "Create members-only events with built-in registration, or restrict events created with a supported events calendar plugin."
+msgstr ""
+
+#: includes/settings.php:114
+msgid "Paid Memberships Pro - Events Add On Documentation"
+msgstr ""
+
+#: includes/settings.php:114
+msgid "Events Add On"
+msgstr ""
+
+#. translators: %s: Link to the Events Add On documentation.
+#: includes/settings.php:116
+#, php-format
+msgid "Learn more about the %s."
+msgstr ""
+
+#: includes/settings.php:124
+msgid "Modules"
+msgstr ""
+
+#: includes/settings.php:128
+msgid "Use the built-in events module, or let this Add On restrict events created by a supported third-party events plugin. Third-party modules load automatically when their plugin is detected."
+msgstr ""
+
+#: includes/settings.php:132
+msgid "Module"
+msgstr ""
+
+#: includes/settings.php:133
+#: modules/default/admin-registrations.php:678
+#: modules/default/class-pmproevents-registrations-list-table.php:61
+#: modules/default/edit-member.php:70
+msgid "Status"
+msgstr ""
+
+#: includes/settings.php:150
+msgid "Off"
+msgstr ""
+
+#. translators: %s: the names of the active events plugins, e.g. "The Events Calendar".
+#: includes/settings.php:154
+#, php-format
+msgid "The built-in events module is off while %s is active, since both use the same event URLs. Deactivate it to use the built-in module. Once it is deactivated, the built-in module goes back to your saved setting."
+msgstr ""
+
+#: includes/settings.php:160
+msgid "Enabled"
+msgstr ""
+
+#: includes/settings.php:163
+msgid "Auto-Enabled"
+msgstr ""
+
+#: includes/settings.php:165
+msgid "Not installed"
+msgstr ""
+
+#: includes/settings.php:173
+#: includes/settings.php:213
+#: includes/settings.php:245
+msgid "Save Settings"
+msgstr ""
+
+#: includes/settings.php:183
+#: build/index.js:2
+#: src/index.js:282
+msgid "Registration"
+msgstr ""
+
+#: includes/settings.php:190
+msgid "Registration Level"
+msgstr ""
+
+#: includes/settings.php:193
+msgid "None - Only show a log in link."
+msgstr ""
+
+#: includes/settings.php:207
+msgid "Logged-out visitors are asked to log in before registering. Pick a level below (ideally a free one) to also show them a \"create an account\" link that goes straight to checkout for that level."
+msgstr ""
+
+#: includes/settings.php:223
+msgid "Terminology"
+msgstr ""
+
+#: includes/settings.php:227
+msgid "Rename \"Event\" throughout the admin menu, the event template, and the member account page."
+msgstr ""
+
+#: includes/settings.php:231
+msgid "Singular Name"
+msgstr ""
+
+#: includes/settings.php:237
+msgid "Plural Name"
+msgstr ""
+
+#: modules/all-in-one-event-calendar.php:27
 msgid "This content is for members only."
 msgstr ""
 
-#: modules/events-manager.php:417
-#: modules/events-manager.php:438
-#: modules/sugar-calendar.php:186
-#: modules/the-events-calendar.php:604
-#: modules/the-events-calendar.php:720
-#: modules/the-events-calendar.php:740
-#: modules/the-events-calendar.php:767
+#: modules/default/admin-registrations.php:62
+#: modules/default/admin-registrations.php:63
+#: modules/default/admin-registrations.php:221
+#: modules/default/admin.php:31
+#: modules/default/admin.php:172
+#: modules/default/edit-member.php:101
+msgid "Registrations"
+msgstr ""
+
+#: modules/default/admin-registrations.php:87
+msgid "Registration added."
+msgstr ""
+
+#: modules/default/admin-registrations.php:89
+msgid "Registration cancelled. The spot is now available."
+msgstr ""
+
+#: modules/default/admin-registrations.php:91
+msgid "Registration reactivated."
+msgstr ""
+
+#: modules/default/admin-registrations.php:93
+msgid "Registration deleted."
+msgstr ""
+
+#: modules/default/admin-registrations.php:95
+msgid "No user found with that username, email, or ID."
+msgstr ""
+
+#. translators: %s: the singular event label, lowercased, e.g. "event".
+#: modules/default/admin-registrations.php:98
+#, php-format
+msgid "That member is already registered for this %s."
+msgstr ""
+
+#. translators: 1: the singular event label, lowercased, 2: the same label repeated.
+#: modules/default/admin-registrations.php:101
+#, php-format
+msgid "Registration is turned off for this %1$s. Enable it on the %2$s edit screen first."
+msgstr ""
+
+#: modules/default/admin-registrations.php:103
+#: modules/default/registration.php:209
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: modules/default/admin-registrations.php:203
+msgid "You do not have permission to view registrations."
+msgstr ""
+
+#. translators: %s: the plural event label, lowercased, e.g. "events".
+#: modules/default/admin-registrations.php:235
+#, php-format
+msgid "No %s found."
+msgstr ""
+
+#. translators: %s: the singular event label, lowercased, e.g. "event".
+#: modules/default/admin-registrations.php:240
+#, php-format
+msgid "Create an %s to get started."
+msgstr ""
+
+#: modules/default/admin-registrations.php:255
+msgctxt "Dropdown label, e.g. Show Event"
+msgid "Show"
+msgstr ""
+
+#. translators: %s: the singular event label, e.g. "Event".
+#: modules/default/admin-registrations.php:259
+#, php-format
+msgid "Select %s"
+msgstr ""
+
+#: modules/default/admin-registrations.php:272
+msgid "View"
+msgstr ""
+
+#. translators: %s: the singular event label, e.g. "Event".
+#: modules/default/admin-registrations.php:277
+#, php-format
+msgid "Edit %s"
+msgstr ""
+
+#: modules/default/admin-registrations.php:280
+msgid "Export to CSV"
+msgstr ""
+
+#. translators: 1: the number of registrations, 2: the singular event label, lowercased, e.g. "event".
+#: modules/default/admin-registrations.php:286
+#, php-format
+msgid "%1$s registered. Registration is off for this %2$s."
+msgid_plural "%1$s registered. Registration is off for this %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: the number of registrations.
+#: modules/default/admin-registrations.php:289
+#, php-format
+msgid "%s registered. Unlimited capacity."
+msgid_plural "%s registered. Unlimited capacity."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: the number of registrations, 2: the number of spots still available, 3: the event's capacity.
+#: modules/default/admin-registrations.php:293
+#, php-format
+msgid "%1$s registered. %2$s of %3$s spots available."
+msgid_plural "%1$s registered. %2$s of %3$s spots available."
+msgstr[0] ""
+msgstr[1] ""
+
+#: modules/default/admin-registrations.php:297
+#: modules/default/admin-registrations.php:308
+msgid "Add Registration"
+msgstr ""
+
+#: modules/default/admin-registrations.php:297
+msgid "Cancel Add Registration"
+msgstr ""
+
+#: modules/default/admin-registrations.php:305
+#: modules/default/class-pmproevents-email-template-cancellation.php:167
+#: modules/default/class-pmproevents-email-template-registration.php:165
+#: modules/default/class-pmproevents-registrations-list-table.php:58
+#: modules/default/emails.php:139
+msgid "Member"
+msgstr ""
+
+#: modules/default/admin-registrations.php:307
+msgid "Search by name, username, email, or ID"
+msgstr ""
+
+#. translators: %s: the singular event label, lowercased, e.g. "event".
+#: modules/default/admin-registrations.php:313
+#, php-format
+msgid "This %s is at capacity. Adding a registration here will overbook it."
+msgstr ""
+
+#: modules/default/admin-registrations.php:502
+msgid "You do not have permission to add registrations."
+msgstr ""
+
+#: modules/default/admin-registrations.php:552
+msgid "You do not have permission to manage registrations."
+msgstr ""
+
+#: modules/default/admin-registrations.php:642
+msgid "You do not have permission to export registrations."
+msgstr ""
+
+#: modules/default/admin-registrations.php:652
+#: modules/default/calendar.php:303
+msgid "Event not found."
+msgstr ""
+
+#: modules/default/admin-registrations.php:673
+msgid "Registration ID"
+msgstr ""
+
+#: modules/default/admin-registrations.php:674
+msgid "User ID"
+msgstr ""
+
+#: modules/default/admin-registrations.php:675
+msgid "Username"
+msgstr ""
+
+#: modules/default/admin-registrations.php:676
+msgid "Name"
+msgstr ""
+
+#: modules/default/admin-registrations.php:677
+#: modules/default/class-pmproevents-registrations-list-table.php:59
+#: modules/default/emails.php:140
+msgid "Email"
+msgstr ""
+
+#: modules/default/admin-registrations.php:679
+msgid "Registered (UTC)"
+msgstr ""
+
+#: modules/default/admin.php:29
+#: build/index.js:2
+#: src/index.js:144
+msgid "Start Date"
+msgstr ""
+
+#: modules/default/admin.php:30
+#: build/index.js:2
+#: src/index.js:303
+msgid "Capacity"
+msgstr ""
+
+#: modules/default/admin.php:78
+msgid "Unlimited"
+msgstr ""
+
+#: modules/default/admin.php:189
+#: js/events-block.js:81
+#: js/my-events-block.js:45
+msgid "Settings"
+msgstr ""
+
+#. translators: %s: the singular event label, e.g. "Event".
+#: modules/default/block-template.php:80
+#, php-format
+msgid "Single %s"
+msgstr ""
+
+#. translators: %s: the singular event label, lowercased.
+#: modules/default/block-template.php:82
+#, php-format
+msgid "Displays a single %s, with its schedule, location, and registration."
+msgstr ""
+
+#. translators: %s: the meeting or stream URL for a virtual event.
+#: modules/default/calendar.php:153
+#, php-format
+msgid "Join here: %s"
+msgstr ""
+
+#: modules/default/calendar.php:297
+msgid "Your link has expired. Please reload the event page and try again."
+msgstr ""
+
+#: modules/default/calendar.php:310
+msgid "Sorry, you do not have access to this invite. Try reloading the event page."
+msgstr ""
+
+#: modules/default/calendar.php:316
+msgid "This event does not have a date set."
+msgstr ""
+
+#: modules/default/calendar.php:400
+msgid "Google Calendar"
+msgstr ""
+
+#: modules/default/calendar.php:404
+msgid "Outlook 365"
+msgstr ""
+
+#: modules/default/calendar.php:408
+msgid "Outlook.com"
+msgstr ""
+
+#: modules/default/calendar.php:412
+msgid "Download .ics"
+msgstr ""
+
+#. translators: %s: the singular event label, e.g. "Event".
+#: modules/default/class-pmproevents-email-template-cancellation-admin.php:28
+#, php-format
+msgid "%s - Registration Cancelled (admin)"
+msgstr ""
+
+#. translators: %s: the singular event label, lowercased, e.g. "event".
+#: modules/default/class-pmproevents-email-template-cancellation-admin.php:40
+#, php-format
+msgid "This email is sent to the site administrator when a member's %s registration is cancelled."
+msgstr ""
+
+#: modules/default/class-pmproevents-email-template-cancellation-admin.php:53
+msgid "Registration cancelled for !!pmpro_events_event_title!!"
+msgstr ""
+
+#: modules/default/class-pmproevents-email-template-cancellation-admin.php:56
+msgid "Registration cancelled for {{ pmpro_events_event_title }}"
+msgstr ""
+
+#: modules/default/class-pmproevents-email-template-cancellation-admin.php:69
+msgid ""
+"<p>The registration held by <strong>!!pmpro_events_member_display_name!!</strong> (!!pmpro_events_member_email!!) for <strong>!!pmpro_events_event_title!!</strong> has been cancelled. Their spot is now available.</p>\n"
+"\n"
+"<p><a href=\"!!pmpro_events_event_registrations_url!!\">View all registrations for this event</a>.</p>"
+msgstr ""
+
+#: modules/default/class-pmproevents-email-template-cancellation-admin.php:74
+msgid ""
+"<p>The registration held by <strong>{{ pmpro_events_member_display_name }}</strong> ({{ pmpro_events_member_email }}) for <strong>{{ pmpro_events_event_title }}</strong> has been cancelled. Their spot is now available.</p>\n"
+"\n"
+"<p><a href=\"{{ pmpro_events_event_registrations_url }}\">View all registrations for this event</a>.</p>"
+msgstr ""
+
+#: modules/default/class-pmproevents-email-template-cancellation-admin.php:122
+#: modules/default/class-pmproevents-email-template-registration-admin.php:128
+msgid "Admin"
+msgstr ""
+
+#. translators: %s: the singular event label, e.g. "Event".
+#: modules/default/class-pmproevents-email-template-cancellation.php:59
+#, php-format
+msgid "%s - Registration Cancelled"
+msgstr ""
+
+#. translators: 1: the singular event label, lowercased, 2: the same label repeated.
+#: modules/default/class-pmproevents-email-template-cancellation.php:71
+#, php-format
+msgid "This email is sent to a member when their %1$s registration is cancelled, whether they cancelled it themselves, an administrator cancelled it, or they lost access to the %2$s."
+msgstr ""
+
+#: modules/default/class-pmproevents-email-template-cancellation.php:84
+msgid "Your registration for !!pmpro_events_event_title!! has been cancelled"
+msgstr ""
+
+#: modules/default/class-pmproevents-email-template-cancellation.php:87
+msgid "Your registration for {{ pmpro_events_event_title }} has been cancelled"
+msgstr ""
+
+#: modules/default/class-pmproevents-email-template-cancellation.php:100
+msgid ""
+"<p>Your registration for <strong>!!pmpro_events_event_title!!</strong> on !!pmpro_events_event_date!! has been cancelled, and your spot has been released.</p>\n"
+"\n"
+"<p>If this was a mistake, you can register again from the !!pmpro_events_event_title!! page.</p>\n"
+"\n"
+"<p>!!pmpro_events_event_link!!</p>"
+msgstr ""
+
+#: modules/default/class-pmproevents-email-template-cancellation.php:107
+msgid ""
+"<p>Your registration for <strong>{{ pmpro_events_event_title }}</strong> on {{ pmpro_events_event_date }} has been cancelled, and your spot has been released.</p>\n"
+"\n"
+"<p>If this was a mistake, you can register again from the {{ pmpro_events_event_title }} page.</p>\n"
+"\n"
+"<p>{{ pmpro_events_event_link }}</p>"
+msgstr ""
+
+#. translators: %s: the singular event label, e.g. "Event".
+#: modules/default/class-pmproevents-email-template-registration-admin.php:28
+#, php-format
+msgid "%s - Registration Confirmation (admin)"
+msgstr ""
+
+#. translators: %s: the singular event label, lowercased, e.g. "event".
+#: modules/default/class-pmproevents-email-template-registration-admin.php:40
+#, php-format
+msgid "This email is sent to the site administrator when a member registers for an %s."
+msgstr ""
+
+#: modules/default/class-pmproevents-email-template-registration-admin.php:53
+msgid "New registration for !!pmpro_events_event_title!!"
+msgstr ""
+
+#: modules/default/class-pmproevents-email-template-registration-admin.php:56
+msgid "New registration for {{ pmpro_events_event_title }}"
+msgstr ""
+
+#: modules/default/class-pmproevents-email-template-registration-admin.php:69
+msgid ""
+"<p><strong>!!pmpro_events_member_display_name!!</strong> (!!pmpro_events_member_email!!) has registered for <strong>!!pmpro_events_event_title!!</strong>.</p>\n"
+"\n"
+"<p><strong>When:</strong> !!pmpro_events_event_date!!<br />\n"
+"<strong>Where:</strong> !!pmpro_events_event_location!!</p>\n"
+"\n"
+"<p><a href=\"!!pmpro_events_event_registrations_url!!\">View all registrations for this event</a>.</p>"
+msgstr ""
+
+#: modules/default/class-pmproevents-email-template-registration-admin.php:77
+msgid ""
+"<p><strong>{{ pmpro_events_member_display_name }}</strong> ({{ pmpro_events_member_email }}) has registered for <strong>{{ pmpro_events_event_title }}</strong>.</p>\n"
+"\n"
+"<p><strong>When:</strong> {{ pmpro_events_event_date }}<br />\n"
+"<strong>Where:</strong> {{ pmpro_events_event_location }}</p>\n"
+"\n"
+"<p><a href=\"{{ pmpro_events_event_registrations_url }}\">View all registrations for this event</a>.</p>"
+msgstr ""
+
+#. translators: %s: the singular event label, e.g. "Event".
+#: modules/default/class-pmproevents-email-template-registration.php:59
+#, php-format
+msgid "%s - Registration Confirmation"
+msgstr ""
+
+#. translators: %s: the plural event label, lowercased, e.g. "events".
+#: modules/default/class-pmproevents-email-template-registration.php:71
+#, php-format
+msgid "This email is sent to a member when they register for %s, including when an administrator registers them."
+msgstr ""
+
+#: modules/default/class-pmproevents-email-template-registration.php:84
+msgid "You're registered for !!pmpro_events_event_title!!"
+msgstr ""
+
+#: modules/default/class-pmproevents-email-template-registration.php:87
+msgid "You're registered for {{ pmpro_events_event_title }}"
+msgstr ""
+
+#: modules/default/class-pmproevents-email-template-registration.php:100
+msgid ""
+"<p>You're registered for <strong>!!pmpro_events_event_title!!</strong>. Here are the details:</p>\n"
+"\n"
+"<p><strong>When:</strong> !!pmpro_events_event_date!!<br />\n"
+"<strong>Where:</strong> !!pmpro_events_event_location!!</p>\n"
+"\n"
+"<p>!!pmpro_events_event_link!!</p>\n"
+"\n"
+"<p>If you can no longer attend, you can cancel your registration from the !!pmpro_events_event_title!! page.</p>"
+msgstr ""
+
+#: modules/default/class-pmproevents-email-template-registration.php:110
+msgid ""
+"<p>You're registered for <strong>{{ pmpro_events_event_title }}</strong>. Here are the details:</p>\n"
+"\n"
+"<p><strong>When:</strong> {{ pmpro_events_event_date }}<br />\n"
+"<strong>Where:</strong> {{ pmpro_events_event_location }}</p>\n"
+"\n"
+"<p>{{ pmpro_events_event_link }}</p>\n"
+"\n"
+"<p>If you can no longer attend, you can cancel your registration from the {{ pmpro_events_event_title }} page.</p>"
+msgstr ""
+
+#. translators: 1: the event's start date and time, 2: its end date and time.
+#: modules/default/class-pmproevents-event.php:419
+#, php-format
+msgctxt "event date range"
+msgid "%1$s to %2$s"
+msgstr ""
+
+#: modules/default/class-pmproevents-event.php:643
+#: modules/default/template.php:195
+#: modules/default/template.php:321
+msgid "Online"
+msgstr ""
+
+#: modules/default/class-pmproevents-registrations-list-table.php:60
+#: modules/default/edit-member.php:69
+msgid "Registered"
+msgstr ""
+
+#: modules/default/class-pmproevents-registrations-list-table.php:126
+#: modules/default/class-pmproevents-registrations-list-table.php:235
+#: modules/default/edit-member.php:90
+#: modules/default/edit-member.php:127
+msgid "Active"
+msgstr ""
+
+#: modules/default/class-pmproevents-registrations-list-table.php:126
+#: modules/default/class-pmproevents-registrations-list-table.php:234
+#: modules/default/edit-member.php:90
+#: modules/default/edit-member.php:123
+msgid "Cancelled"
+msgstr ""
+
+#: modules/default/class-pmproevents-registrations-list-table.php:162
+msgid "Reactivate"
+msgstr ""
+
+#: modules/default/class-pmproevents-registrations-list-table.php:168
+msgid "Cancel"
+msgstr ""
+
+#: modules/default/class-pmproevents-registrations-list-table.php:175
+msgid "Permanently delete this registration? Cancelling keeps a record instead."
+msgstr ""
+
+#: modules/default/class-pmproevents-registrations-list-table.php:176
+msgid "Delete"
+msgstr ""
+
+#: modules/default/class-pmproevents-registrations-list-table.php:180
+msgid "Deleted user"
+msgstr ""
+
+#: modules/default/class-pmproevents-registrations-list-table.php:244
+msgid "No registrations found."
+msgstr ""
+
+#. translators: %s: the plural event label, e.g. "Events".
+#: modules/default/cpt.php:64
+#: modules/default/events-page.php:119
+#, php-format
+msgctxt "plural event label"
+msgid "All %s"
+msgstr ""
+
+#: modules/default/cpt.php:65
+msgid "Add New"
+msgstr ""
+
+#. translators: %s: the singular event label, e.g. "Event".
+#: modules/default/cpt.php:67
+#, php-format
+msgctxt "singular event label"
+msgid "Add New %s"
+msgstr ""
+
+#. translators: %s: the singular event label, e.g. "Event".
+#: modules/default/cpt.php:69
+#, php-format
+msgctxt "singular event label"
+msgid "Edit %s"
+msgstr ""
+
+#. translators: %s: the singular event label, e.g. "Event".
+#: modules/default/cpt.php:71
+#, php-format
+msgctxt "singular event label"
+msgid "New %s"
+msgstr ""
+
+#. translators: %s: the singular event label, e.g. "Event".
+#: modules/default/cpt.php:73
+#, php-format
+msgctxt "singular event label"
+msgid "View %s"
+msgstr ""
+
+#. translators: %s: the plural event label, e.g. "Events".
+#: modules/default/cpt.php:75
+#: modules/default/events-page.php:145
+#, php-format
+msgctxt "plural event label"
+msgid "View %s"
+msgstr ""
+
+#. translators: %s: the plural event label, e.g. "Events".
+#: modules/default/cpt.php:77
+#, php-format
+msgctxt "plural event label"
+msgid "Search %s"
+msgstr ""
+
+#. translators: %s: the plural event label, lowercased, e.g. "events".
+#: modules/default/cpt.php:79
+#, php-format
+msgctxt "plural event label"
+msgid "No %s found."
+msgstr ""
+
+#. translators: %s: the plural event label, lowercased, e.g. "events".
+#: modules/default/cpt.php:81
+#, php-format
+msgctxt "plural event label"
+msgid "No %s found in Trash."
+msgstr ""
+
+#. translators: %s: the singular event label, e.g. "Event".
+#: modules/default/cpt.php:83
+#, php-format
+msgctxt "singular event label"
+msgid "%s Archives"
+msgstr ""
+
+#. translators: %s: the singular event label, e.g. "Event".
+#: modules/default/cpt.php:85
+#, php-format
+msgctxt "singular event label"
+msgid "%s Image"
+msgstr ""
+
+#. translators: %s: the singular event label, lowercased, e.g. "event".
+#: modules/default/cpt.php:87
+#, php-format
+msgctxt "singular event label"
+msgid "Set %s image"
+msgstr ""
+
+#. translators: %s: the singular event label, lowercased, e.g. "event".
+#: modules/default/cpt.php:89
+#, php-format
+msgctxt "singular event label"
+msgid "Remove %s image"
+msgstr ""
+
+#. translators: %s: the singular event label, e.g. "Event".
+#: modules/default/cpt.php:91
+#, php-format
+msgctxt "singular event label"
+msgid "%s published."
+msgstr ""
+
+#. translators: %s: the singular event label, e.g. "Event".
+#: modules/default/cpt.php:93
+#, php-format
+msgctxt "singular event label"
+msgid "%s updated."
+msgstr ""
+
+#. translators: %s: the singular event label, e.g. "Event".
+#: modules/default/cpt.php:144
+#, php-format
+msgctxt "singular event label"
+msgid "%s Categories"
+msgstr ""
+
+#. translators: %s: the singular event label, e.g. "Event".
+#: modules/default/cpt.php:146
+#, php-format
+msgctxt "singular event label"
+msgid "%s Category"
+msgstr ""
+
+#. translators: %s: the singular event label, lowercased, e.g. "event".
+#: modules/default/edit-member.php:55
+#, php-format
+msgid "This member has no %s registrations."
+msgstr ""
+
+#: modules/default/edit-member.php:68
+#: modules/default/emails.php:89
+#: modules/default/template.php:268
+#: modules/default/template.php:286
+msgid "Date"
+msgstr ""
+
+#. translators: 1: the singular event label, lowercased, 2: the deleted event's ID.
+#: modules/default/edit-member.php:86
+#, php-format
+msgid "Deleted %1$s (#%2$d)"
+msgstr ""
+
+#: modules/default/edit-member.php:125
+msgid "Attended"
+msgstr ""
+
+#: modules/default/emails.php:90
+#: modules/default/template.php:320
+#: modules/default/template.php:338
+#: build/index.js:2
+#: src/index.js:192
+msgid "Location"
+msgstr ""
+
+#. translators: %s: the singular event label, lowercased, e.g. "event".
+#: modules/default/emails.php:161
+#, php-format
+msgid "The title of the %s."
+msgstr ""
+
+#. translators: %s: the singular event label, lowercased, e.g. "event".
+#: modules/default/emails.php:163
+#, php-format
+msgid "When the %s takes place, including the timezone."
+msgstr ""
+
+#. translators: 1: the singular event label, lowercased, 2: the same label repeated.
+#: modules/default/emails.php:165
+#, php-format
+msgid "Where the %1$s takes place, or \"Online\" for a virtual %2$s."
+msgstr ""
+
+#. translators: %s: the singular event label, lowercased, e.g. "event".
+#: modules/default/emails.php:167
+#, php-format
+msgid "The URL of the %s."
+msgstr ""
+
+#. translators: %s: the singular event label, lowercased, e.g. "event".
+#: modules/default/emails.php:169
+#, php-format
+msgid "A link to the %s, using its title as the link text."
+msgstr ""
+
+#. translators: 1: the singular event label, lowercased, 2: the plural event label, lowercased.
+#: modules/default/emails.php:174
+#, php-format
+msgid "The meeting or stream URL for a virtual %1$s. Empty for in-person %2$s."
+msgstr ""
+
+#: modules/default/emails.php:199
+msgid "The member's display name."
+msgstr ""
+
+#: modules/default/emails.php:200
+msgid "The member's email address."
+msgstr ""
+
+#. translators: %s: the singular event label, lowercased, e.g. "event".
+#: modules/default/emails.php:202
+#, php-format
+msgid "The URL of the %s's registrations page in the WordPress admin."
+msgstr ""
+
+#. translators: %s: the plural event label, e.g. "Events".
+#: modules/default/events-block.php:167
+#, php-format
+msgctxt "plural event label"
+msgid "Upcoming %s"
+msgstr ""
+
+#: modules/default/events-block.php:230
+#: js/events-block.js:103
+msgid "List"
+msgstr ""
+
+#: modules/default/events-block.php:231
+#: js/events-block.js:104
+msgid "Calendar"
+msgstr ""
+
+#. translators: %s: the plural event label, e.g. "Events".
+#: modules/default/events-block.php:253
+#, php-format
+msgid "%s view"
+msgstr ""
+
+#. translators: %1$s: the plural event label, lowercased, e.g. "events". %2$s: the category name.
+#: modules/default/events-block.php:312
+#, php-format
+msgid "There are no upcoming %1$s in the %2$s category."
+msgstr ""
+
+#. translators: %s: the plural event label, lowercased, e.g. "events".
+#: modules/default/events-block.php:315
+#, php-format
+msgid "There are no upcoming %s in the selected categories."
+msgstr ""
+
+#. translators: %s: the plural event label, lowercased, e.g. "events".
+#: modules/default/events-block.php:318
+#, php-format
+msgid "There are no upcoming %s."
+msgstr ""
+
+#: modules/default/events-block.php:430
+msgid "Previous month"
+msgstr ""
+
+#: modules/default/events-block.php:435
+msgid "Next month"
+msgstr ""
+
+#: modules/default/events-block.php:439
+msgid "Today"
+msgstr ""
+
+#: modules/default/events-block.php:470
+#: modules/default/template.php:743
+msgid "You're registered"
+msgstr ""
+
+#. translators: 1: the plural event label, lowercased, e.g. "events". 2: the month and year.
+#: modules/default/events-block.php:624
+#, php-format
+msgid "There are no %1$s in %2$s."
+msgstr ""
+
+#: modules/default/events-page.php:124
+msgid "Include the Events block or the [pmpro_events] shortcode. The My Events block shows logged-in members their own registrations."
+msgstr ""
+
+#. translators: %s: the plural event label, e.g. "Events".
+#: modules/default/my-events.php:102
+#, php-format
+msgid "My %s"
+msgstr ""
+
+#. translators: %s: the plural event label, lowercased, e.g. "events".
+#: modules/default/my-events.php:164
+#, php-format
+msgid "You are not registered for any upcoming %s."
+msgstr ""
+
+#. translators: %s: the singular event label.
+#: modules/default/registration.php:186
+#, php-format
+msgid "You are registered for this %s."
+msgstr ""
+
+#. translators: %s: the singular event label.
+#: modules/default/registration.php:192
+#, php-format
+msgid "Your registration for this %s has been cancelled."
+msgstr ""
+
+#. translators: %s: the singular event label.
+#: modules/default/registration.php:198
+#, php-format
+msgid "Sorry, this %s is now full."
+msgstr ""
+
+#. translators: %s: the singular event label.
+#: modules/default/registration.php:204
+#, php-format
+msgid "You do not have access to this %s."
+msgstr ""
+
+#: modules/default/template.php:274
+#: modules/default/template.php:303
+msgid "Start"
+msgstr ""
+
+#: modules/default/template.php:279
+#: modules/default/template.php:310
+msgid "End"
+msgstr ""
+
+#: modules/default/template.php:291
+msgid "Time"
+msgstr ""
+
+#. translators: 1: start time, 2: end time, 3: timezone abbreviation.
+#: modules/default/template.php:294
+#, php-format
+msgctxt "event time range"
+msgid "%1$s to %2$s %3$s"
+msgstr ""
+
+#. translators: %s: the singular event label, lowercased, e.g. "event".
+#: modules/default/template.php:330
+#, php-format
+msgid "Join the %s"
+msgstr ""
+
+#: modules/default/template.php:349
+msgid "Availability"
+msgstr ""
+
+#. translators: 1: number of spots remaining, 2: total number of spots.
+#: modules/default/template.php:396
+#, php-format
+msgid "%1$s of %2$s spot remaining"
+msgid_plural "%1$s of %2$s spots remaining"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: the singular event label, e.g. "Event".
+#: modules/default/template.php:473
+#: build/index.js:2
+#: src/index.js:106
+#, js-format,php-format
+msgid "%s Details"
+msgstr ""
+
+#. translators: %s: the singular event label, lowercased, e.g. "event".
+#: modules/default/template.php:492
+#, php-format
+msgid "This %s has ended"
+msgstr ""
+
+#. translators: %s: the singular event label, lowercased, e.g. "event".
+#: modules/default/template.php:500
+#, php-format
+msgid "This %s is full"
+msgstr ""
+
+#: modules/default/template.php:515
+msgid "Create an account"
+msgstr ""
+
+#: modules/default/template.php:518
+msgid "Log in"
+msgstr ""
+
+#: modules/default/template.php:525
+msgid "Log in to register"
+msgstr ""
+
+#: modules/default/template.php:652
+msgid "Register"
+msgstr ""
+
+#: modules/default/template.php:692
+msgid "Add to calendar:"
+msgstr ""
+
+#: modules/default/template.php:726
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: modules/default/template.php:749
+msgid "Cancel my registration"
+msgstr ""
+
+#: modules/events-manager.php:496
+#: modules/events-manager.php:517
+#: modules/sugar-calendar.php:190
+#: modules/the-events-calendar.php:610
+#: modules/the-events-calendar.php:726
+#: modules/the-events-calendar.php:746
+#: modules/the-events-calendar.php:773
 msgid "You must be a member to access this event."
 msgstr ""
 
-#: modules/the-events-calendar.php:229
+#: modules/the-events-calendar.php:235
 msgid "Edit the parent event for membership restrictions."
 msgstr ""
 
-#: pmpro-events.php:70
-msgid " You must be a member to access this event."
+#. translators: %s: the singular event label, lowercased, e.g. "event".
+#: pmpro-events.php:134
+#, php-format
+msgid "You must be a member to access this %s."
 msgstr ""
 
-#: pmpro-events.php:71
+#: pmpro-events.php:135
 msgid "View Membership Levels"
 msgstr ""
 
-#: pmpro-events.php:73
-msgid " You must be a !!levels!! member to access this event."
+#. translators: %s: the singular event label, lowercased, e.g. "event".
+#: pmpro-events.php:138
+#, php-format
+msgid "You must be a !!levels!! member to access this %s."
 msgstr ""
 
-#: pmpro-events.php:74
+#: pmpro-events.php:139
 msgid "Join Now"
 msgstr ""
 
-#: pmpro-events.php:117
+#. translators: 1: URL of the add new event screen, 2: URL of the events settings page.
+#: pmpro-events.php:210
 #, php-format
-msgid "Thank you for activating the Events Add On for Paid Memberships Pro. Unfortunately it seems we weren't able to find any supported events plugin. <a href='%s' target='_blank'>For more information click here.</a>"
+msgid "Thank you for activating the Events Add On for Paid Memberships Pro. To get started, <a href=\"%1$s\">add your first event</a> or <a href=\"%2$s\">review your settings</a>."
 msgstr ""
 
-#: pmpro-events.php:123
+#. translators: %s: URL of the events settings page.
+#: pmpro-events.php:213
 #, php-format
-msgid "Thank you for activating the Events Add On for Paid Memberships Pro. To get started, edit an event and look for the \"Require Membership\" box in the sidebar. <a href=\"%s\">View more documentation here.</a>"
+msgid "Thank you for activating the Events Add On for Paid Memberships Pro. We detected an events plugin on your site, so the built-in events module was left off. Edit an event and look for the \"Require Membership\" box in the sidebar, or <a href=\"%s\">review your settings</a>."
+msgstr ""
+
+#. translators: %s: URL of the events settings page.
+#: pmpro-events.php:216
+#, php-format
+msgid "Thank you for activating the Events Add On for Paid Memberships Pro. The built-in events module is turned off. <a href=\"%s\">Review your settings</a> to enable it."
+msgstr ""
+
+#: pmpro-events.php:235
+msgid "View Documentation"
+msgstr ""
+
+#: pmpro-events.php:235
+msgid "Docs"
+msgstr ""
+
+#: pmpro-events.php:236
+msgid "Visit Customer Support Forum"
+msgstr ""
+
+#: pmpro-events.php:236
+msgid "Support"
+msgstr ""
+
+#: build/index.js:2
+#: src/index.js:114
+msgid "Your site timezone is set to a fixed UTC offset, which cannot adjust for daylight saving time. Choose a named city or region under Settings → General for accurate event times."
+msgstr ""
+
+#: build/index.js:2
+#: src/index.js:123
+msgid "All-day event"
+msgstr ""
+
+#: build/index.js:2
+#: src/index.js:144
+msgid "Start Date and Time"
+msgstr ""
+
+#: build/index.js:2
+#: src/index.js:155
+msgid "End Date"
+msgstr ""
+
+#: build/index.js:2
+#: src/index.js:155
+msgid "End Date and Time"
+msgstr ""
+
+#: build/index.js:2
+#: src/index.js:161
+msgid "Optional. Leave blank for an event with no set end."
+msgstr ""
+
+#: build/index.js:2
+#: src/index.js:167
+msgid "Timezone"
+msgstr ""
+
+#: build/index.js:2
+#: src/index.js:198
+msgid "This event has a location"
+msgstr ""
+
+#: build/index.js:2
+#: src/index.js:213
+msgid "Location Type"
+msgstr ""
+
+#: build/index.js:2
+#: src/index.js:216
+msgid "In Person"
+msgstr ""
+
+#: build/index.js:2
+#: src/index.js:217
+msgid "Virtual"
+msgstr ""
+
+#: build/index.js:2
+#: src/index.js:228
+msgid "Meeting or Stream URL"
+msgstr ""
+
+#: build/index.js:2
+#: src/index.js:236
+msgid "Only shown to people who are registered for this event."
+msgstr ""
+
+#: build/index.js:2
+#: src/index.js:237
+msgid "Registration is disabled, so this is shown to everyone who can view this event."
+msgstr ""
+
+#: build/index.js:2
+#: src/index.js:245
+msgid "Venue Name"
+msgstr ""
+
+#: build/index.js:2
+#: src/index.js:253
+msgid "Venue Address"
+msgstr ""
+
+#: build/index.js:2
+#: src/index.js:288
+msgid "Enable registration"
+msgstr ""
+
+#: build/index.js:2
+#: src/index.js:293
+msgid "Let members who can view this event claim a spot. Use the Require Membership panel to control who that is."
+msgstr ""
+
+#: build/index.js:2
+#: src/index.js:313
+msgid "The number of people who can register. Use 0 for unlimited."
+msgstr ""
+
+#: js/events-block.js:15
+msgid "A list or monthly calendar of upcoming events."
+msgstr ""
+
+#: js/events-block.js:22
+#: js/my-events-block.js:22
+msgid "events"
+msgstr ""
+
+#: js/events-block.js:23
+msgid "calendar"
+msgstr ""
+
+#: js/events-block.js:24
+msgid "schedule"
+msgstr ""
+
+#: js/events-block.js:25
+msgid "upcoming"
+msgstr ""
+
+#: js/events-block.js:69
+msgid "All categories"
+msgstr ""
+
+#: js/events-block.js:83
+#: js/my-events-block.js:47
+msgid "Show title"
+msgstr ""
+
+#: js/events-block.js:91
+#: js/my-events-block.js:55
+msgid "Title"
+msgstr ""
+
+#: js/events-block.js:93
+msgid "Upcoming Events"
+msgstr ""
+
+#: js/events-block.js:94
+#: js/my-events-block.js:58
+msgid "Leave blank for the default title."
+msgstr ""
+
+#: js/events-block.js:100
+msgid "Default view"
+msgstr ""
+
+#: js/events-block.js:111
+msgid "Show List/Calendar toggle"
+msgstr ""
+
+#: js/events-block.js:112
+msgid "Lets visitors switch views. The view above is shown first."
+msgstr ""
+
+#: js/events-block.js:121
+msgid "Number of events"
+msgstr ""
+
+#: js/events-block.js:131
+msgid "Show event images"
+msgstr ""
+
+#: js/events-block.js:132
+msgid "Shows each event's featured image in the list view."
+msgstr ""
+
+#: js/events-block.js:140
+msgid "Category"
+msgstr ""
+
+#: js/my-events-block.js:14
+#: js/my-events-block.js:57
+msgid "My Events"
+msgstr ""
+
+#: js/my-events-block.js:15
+msgid "The upcoming events that the current member is registered for."
+msgstr ""
+
+#: js/my-events-block.js:23
+msgid "registrations"
+msgstr ""
+
+#: js/registrations-admin.js:98
+msgid "No members found."
+msgstr ""
+
+#: js/registrations-admin.js:127
+msgid "Already registered"
 msgstr ""
