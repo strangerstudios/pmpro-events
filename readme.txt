@@ -1,23 +1,45 @@
-=== Members-Only Events for Paid Memberships Pro: Integrate Events Manager, The Events Calendar, & Timely ===
+=== Members-Only Events for Paid Memberships Pro ===
 Contributors: strangerstudios, paidmembershipspro
 Tags: calendar, events, private event, tickets, paid memberships pro
-Requires at least: 5.2
+Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.6.2
+Stable tag: 2.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Create private events, hide event details, & restrict event registration for members-only using popular events calendar plugins with PMPro.
+Create members-only events with built-in registration, or restrict events created with popular events calendar plugins.
 
 == Description ==
 
 ### The best way to create private events and restrict event registration for members-only with WordPress.
 
-Create a fully-featured membership community or association website with private events and registration for members-only. This plugin integrates Paid Memberships Pro with the most popular free events plugins for WordPress including:
+Create a fully-featured membership community or association website with private events and registration for members-only.
+
+= Create Events Without Another Plugin =
+
+The built-in events module adds an Events post type with its own admin menu. Set the date, time, timezone, location or meeting URL, and capacity right from the block editor sidebar.
+
+* Restrict an event with the same "Require Membership" panel you use on any page or post.
+* Turn on registration and members claim their spot with one click. No checkout, no payment.
+* Set a capacity to cap attendance, or leave it unlimited.
+* Registered attendees get the meeting URL and Add-to-Calendar links for Google Calendar, Outlook, and .ics download.
+* Add the My Events block or the [pmpro_events_my_events] shortcode to your Membership Account page to show members their upcoming events.
+* Export the registrant list for any event to CSV.
+* Rename "Event" to "Session", "Webinar", or whatever fits your site.
+
+Selling tickets is not part of this release. You can restrict an event to a paid level, but that is access control rather than ticketing.
+
+= Or Use Your Existing Events Plugin =
+
+Already running an events plugin? This add-on detects it and restricts those events instead. Supported plugins:
 
 * [Events Manager](https://wordpress.org/plugins/events-manager/)
 * [The Events Calendar](https://wordpress.org/plugins/the-events-calendar/)
 * [Sugar Calendar](https://wordpress.org/plugins/sugar-calendar-lite/)
 * [Timely All-in-One Events Calendar](https://wordpress.org/plugins/all-in-one-event-calendar/)
+
+Detected plugins are shown under Memberships > Events. While one is active, the built-in module stays off so nothing about your existing setup changes.
 
 = Hide Event Details From Non-Members =
 
@@ -114,6 +136,13 @@ Please visit our premium support site at [https://www.paidmembershipspro.com](ht
 2. Event information is hidden on the site.
 
 == Changelog ==
+= 2.0 - 2026-12-07 =
+* FEATURE: Added a built-in Events module with an Event post type, one-click member registration, registration emails, Events and My Events blocks and shortcodes, a Registrations admin page with CSV export and a settings page. #80 (@kimcoleman)
+* ENHANCEMENT: Restricted events from The Events Calendar, Sugar Calendar and All-in-One Event Calendar now use the event-specific no-access message. #91 (@dparker1005)
+* BUG FIX: Fixed the level checkboxes being hidden on the parent event of an Events Calendar Pro recurring series. #93 (@dparker1005)
+* BUG FIX: Fixed Events Manager 7 repeating event occurrences getting the series' membership levels one save late, and occurrences keeping their levels after all levels were removed from the series. Sites using Events Manager 7 should re-save any restricted repeating events so their occurrences pick up the right levels. #94 (@dparker1005)
+* BUG FIX: Fixed MySQL errors when saving Events Manager 7 recurring events that have no occurrence posts. #95 (@dparker1005)
+
 = 1.6.2 - 2026-11-11 =
 * SECURITY: Restricted event details (description, venue, organizer, cost and tickets) are now hidden from non-members in The Events Calendar's REST APIs, structured data, iCal exports and calendar views. Thanks to @kta1kri for reporting. #86 (@dparker1005)
 * SECURITY: Non-members can no longer get tickets or RSVP for restricted events through Event Tickets, and ticket details for restricted events are hidden in the Event Tickets REST API. #86 (@dparker1005)

@@ -1,4 +1,9 @@
 <?php
+// In case the file is loaded directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /*
 	* Add Membership Levels box to Events Manager CPTs
 	* Hide member events from non-members.
@@ -92,7 +97,7 @@ add_filter( 'em_event_output_placeholder', 'pmpro_events_events_manager_output_p
 function pmpro_events_events_manager_template_redirect() {
 	global $post;	
 	if(!is_admin() && isset($post->post_type) && ($post->post_type == "event" || $post->post_type == "event-recurring") && !pmpro_has_membership_access()) {
-		wp_redirect(pmpro_url("levels"));
+		wp_redirect(pmpro_url("levels")); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- pmpro_url() is filterable and may point offsite.
 		exit;
 	}
 }
@@ -217,7 +222,7 @@ function pmpro_events_events_manager_requires_membership_columns_head( $defaults
 function pmpro_events_events_manager_requires_membership_columns_content( $column_name, $post_ID ) {
 	if ( $column_name == 'requires_membership' ) {
 	    global $membership_levels, $wpdb;
-		$post_levels = $wpdb->get_col("SELECT membership_id FROM {$wpdb->pmpro_memberships_pages} WHERE page_id = '{$post_ID}'");
+		$post_levels = $wpdb->get_col( $wpdb->prepare( "SELECT membership_id FROM {$wpdb->pmpro_memberships_pages} WHERE page_id = %d", $post_ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- PMPro custom table, admin list column.
 		$protected_levels = array();
 		foreach ( $membership_levels as $level ) {
 			if ( in_array( $level->id, $post_levels ) ) {
@@ -246,14 +251,25 @@ add_action( 'manage_event_posts_custom_column', 'pmpro_events_events_manager_req
 function pmpro_events_events_manager_em_event_save_events($save_ok, $event, $event_ids, $post_ids) {
 	global $wpdb;
 
-	if ( empty ( $event->post_id ) ) {
+	// Events Manager 7 "recurring" events have no post for each occurrence, so there may be no post IDs to update.
+	if ( empty ( $event->post_id ) || empty( $post_ids ) ) {
 		return $save_ok;
 	}
 
+	// Remember the occurrences so that they can be synced again after PMPro saves the event's levels.
+	if ( ! empty( $post_ids ) ) {
+		global $pmpro_events_em_saved_occurrences;
+		$previous_post_ids = isset( $pmpro_events_em_saved_occurrences[ $event->post_id ] ) ? $pmpro_events_em_saved_occurrences[ $event->post_id ]['post_ids'] : array();
+		$pmpro_events_em_saved_occurrences[ $event->post_id ] = array(
+			'event'    => $event,
+			'post_ids' => array_unique( array_merge( $previous_post_ids, array_map( 'intval', $post_ids ) ) ),
+		);
+	}
+
 	// fetch membership requirements for main event entry
-	$membership_requirements = $wpdb->get_results(
+	$membership_requirements = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- PMPro custom table.
 		$wpdb->prepare(
-			"SELECT * FROM {$wpdb->pmpro_memberships_pages} WHERE page_id = %s",
+			"SELECT * FROM {$wpdb->pmpro_memberships_pages} WHERE page_id = %d",
 			$event->post_id
 		)
 	);
@@ -262,30 +278,93 @@ function pmpro_events_events_manager_em_event_save_events($save_ok, $event, $eve
 	}
 
 	// remove all memberships for the individual event posts
-	$deletion_query = sprintf(
-		"DELETE FROM {$wpdb->pmpro_memberships_pages} WHERE page_id IN (%s)",
-		implode( ",", $post_ids )
+	$post_ids = array_map( 'intval', (array) $post_ids );
+	if ( empty( $post_ids ) ) {
+		return $save_ok;
+	}
+	$placeholders = implode( ',', array_fill( 0, count( $post_ids ), '%d' ) );
+	$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- PMPro custom table.
+		$wpdb->prepare(
+			"DELETE FROM {$wpdb->pmpro_memberships_pages} WHERE page_id IN ($placeholders)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- $placeholders is a list of %d.
+			$post_ids
+		)
 	);
-	$wpdb->query( $deletion_query );
 
 	// prepare a bulk insert since we may have up to hundreds of recurring events
-	$inserts = array();
+	$insert_placeholders = array();
+	$insert_values       = array();
 	foreach( $post_ids as $event_post_id ) {
 		foreach( $membership_requirements as $membership_requirement ) {
-			$inserts[] = $wpdb->prepare(
-				"('%s', '%s')",
-				intval( $membership_requirement->membership_id ),
-				intval( $event_post_id )
-			);
+			$insert_placeholders[] = '(%d, %d)';
+			$insert_values[]       = intval( $membership_requirement->membership_id );
+			$insert_values[]       = $event_post_id;
 		}
 	}
 
-	$inserts_sql = "INSERT INTO {$wpdb->pmpro_memberships_pages} (membership_id, page_id) VALUES " . implode( ',', $inserts );
-	$wpdb->query( $inserts_sql );
+	$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- PMPro custom table.
+		$wpdb->prepare(
+			"INSERT INTO {$wpdb->pmpro_memberships_pages} (membership_id, page_id) VALUES " . implode( ',', $insert_placeholders ), // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- $insert_placeholders is a list of (%d, %d).
+			$insert_values
+		)
+	);
 
 	return $save_ok;
 }
 add_filter( 'em_event_save_events', 'pmpro_events_events_manager_em_event_save_events', 10, 4 );
+
+/**
+ * Remember whether a repeating event required membership before PMPro saves its levels.
+ *
+ * @since 2.0
+ *
+ * @param int $post_id The ID of the post being saved.
+ */
+function pmpro_events_events_manager_save_post_before_levels( $post_id ) {
+	global $wpdb, $pmpro_events_em_had_levels;
+
+	// PMPro only saves a post's levels when its Require Membership meta box was submitted.
+	if ( ! isset( $_POST['pmpro_noncename'] ) || 'event-recurring' !== get_post_type( $post_id ) ) {
+		return;
+	}
+
+	$pmpro_events_em_had_levels[ $post_id ] = (bool) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->pmpro_memberships_pages} WHERE page_id = %d", $post_id ) );
+}
+add_action( 'save_post', 'pmpro_events_events_manager_save_post_before_levels', 0 );
+
+/**
+ * Sync the membership requirements of a repeating event to its occurrences after PMPro saves the event's levels.
+ *
+ * Events Manager 7.0+ saves the occurrences at save_post priority 1, before PMPro
+ * saves the event's levels at priority 10. Without this, the occurrences get the
+ * levels that the event had before the save.
+ *
+ * @since 2.0
+ *
+ * @param int $post_id The ID of the post being saved.
+ */
+function pmpro_events_events_manager_save_post_after_levels( $post_id ) {
+	global $wpdb, $pmpro_events_em_saved_occurrences, $pmpro_events_em_had_levels;
+
+	// Only continue if Events Manager saved occurrences for this event during this request.
+	if ( empty( $pmpro_events_em_saved_occurrences[ $post_id ] ) ) {
+		return;
+	}
+	$saved = $pmpro_events_em_saved_occurrences[ $post_id ];
+
+	$has_levels = (bool) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->pmpro_memberships_pages} WHERE page_id = %d", $post_id ) );
+	if ( $has_levels ) {
+		// Copy the event's current levels to its occurrences.
+		pmpro_events_events_manager_em_event_save_events( true, $saved['event'], array(), $saved['post_ids'] );
+	} elseif ( ! empty( $pmpro_events_em_had_levels[ $post_id ] ) ) {
+		// All levels were just removed from the event, so remove them from its occurrences too.
+		// If the event had no levels before this save, leave any levels set on individual occurrences alone.
+		$wpdb->query( "DELETE FROM {$wpdb->pmpro_memberships_pages} WHERE page_id IN (" . implode( ',', array_map( 'intval', $saved['post_ids'] ) ) . ")" );
+	}
+
+	// Only sync once per save.
+	unset( $pmpro_events_em_saved_occurrences[ $post_id ], $pmpro_events_em_had_levels[ $post_id ] );
+}
+add_action( 'save_post', 'pmpro_events_events_manager_save_post_after_levels', 20000 );
 
 /**
  * Check whether the current user can see the protected details of an event.
