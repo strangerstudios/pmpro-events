@@ -41,7 +41,7 @@ function pmpro_events_get_events_page_id() {
  * post type archive would drop it. Without moving it, the archive's rewrite
  * rule would shadow a page that lives at /events/.
  *
- * @since TBD
+ * @since 2.0
  *
  * @return string|false The archive slug, or false for no archive.
  */
@@ -69,7 +69,7 @@ function pmpro_events_get_archive_slug() {
  * Only the archive itself is swapped. Single events, the events feed, and
  * searches keep their own handling.
  *
- * @since TBD
+ * @since 2.0
  *
  * @param array $query_vars The parsed query variables.
  * @return array The filtered query variables.

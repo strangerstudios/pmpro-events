@@ -315,7 +315,7 @@ add_filter( 'em_event_save_events', 'pmpro_events_events_manager_em_event_save_e
 /**
  * Remember whether a repeating event required membership before PMPro saves its levels.
  *
- * @since TBD
+ * @since 2.0
  *
  * @param int $post_id The ID of the post being saved.
  */
@@ -338,7 +338,7 @@ add_action( 'save_post', 'pmpro_events_events_manager_save_post_before_levels', 
  * saves the event's levels at priority 10. Without this, the occurrences get the
  * levels that the event had before the save.
  *
- * @since TBD
+ * @since 2.0
  *
  * @param int $post_id The ID of the post being saved.
  */

@@ -202,7 +202,7 @@ function pmpro_events_render_events( $attributes ) {
 /**
  * Get the view the visitor picked with the List/Calendar toggle.
  *
- * @since TBD
+ * @since 2.0
  *
  * @param string $default The block's own view, used when nothing was picked.
  * @return string The view, 'list' or 'calendar'.
@@ -219,7 +219,7 @@ function pmpro_events_get_requested_view( $default ) {
  * Plain links, so switching views works without JavaScript and each view has
  * its own URL.
  *
- * @since TBD
+ * @since 2.0
  *
  * @param string $current The view being shown.
  * @param string $anchor  The id of the block, so the page lands back on it.
@@ -321,7 +321,7 @@ function pmpro_events_get_events_list_html( $limit, $category = array(), $show_i
 		/**
 		 * Filter the message shown when the events list has no events.
 		 *
-		 * @since TBD
+		 * @since 2.0
 		 *
 		 * @param string   $message  The message. Plain text; escaped with esc_html() on output.
 		 * @param string[] $category The category slugs the list is limited to, if any.
@@ -340,7 +340,7 @@ function pmpro_events_get_events_list_html( $limit, $category = array(), $show_i
  * Shared by the Events block list and the My Events block, so an empty list
  * looks the same in both.
  *
- * @since TBD
+ * @since 2.0
  *
  * @param string $message The message.
  * @return string The markup.
@@ -409,7 +409,7 @@ function pmpro_events_get_event_cards_html( $events, $show_images = false ) {
  * Arrows on either side of the month, with their names as screen reader text,
  * and a Today link when another month is showing.
  *
- * @since TBD
+ * @since 2.0
  *
  * @param DateTime $first    The first day of the month being shown.
  * @param string   $hash     The anchor to add to each link, or an empty string.
@@ -450,7 +450,7 @@ function pmpro_events_get_calendar_nav_html( $first, $hash, $position ) {
  * The card repeats what the event page shows, so it is hidden from assistive
  * technology; the event link itself leads to the same details.
  *
- * @since TBD
+ * @since 2.0
  *
  * @param PMProEvents_Event $event      The event.
  * @param bool              $registered Whether the current user holds an active registration for the event.

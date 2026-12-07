@@ -201,7 +201,7 @@ add_action( 'init', 'pmpro_events_register_post_meta' );
  * just saved. The sidebar panels and the REST API still read and write these
  * keys because they are registered with their own auth_callback.
  *
- * @since TBD
+ * @since 2.0
  *
  * @param bool   $protected Whether the key is protected.
  * @param string $meta_key  The meta key.
@@ -326,7 +326,7 @@ add_filter( 'pmpro_restrictable_post_types', 'pmpro_events_restrictable_post_typ
  * restricted events from site search and the events feed, the same way PMPro
  * hides restricted posts and pages.
  *
- * @since TBD
+ * @since 2.0
  *
  * @param array $post_types The post types to filter.
  * @return array The filtered post types.

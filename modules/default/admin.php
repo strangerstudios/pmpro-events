@@ -180,7 +180,7 @@ add_filter( 'post_row_actions', 'pmpro_events_row_actions', 10, 2 );
  * Add a Settings link at the bottom of the Events menu that goes to the
  * Memberships > Events settings page.
  *
- * @since TBD
+ * @since 2.0
  */
 function pmpro_events_add_settings_menu_link() {
 	add_submenu_page(

@@ -160,7 +160,7 @@ function pmpro_events_get_picker_events( $event_id = 0 ) {
  * Prefers the in-progress or nearest upcoming event, then the most recently
  * ended one. Drafts and pending events are skipped unless nothing else exists.
  *
- * @since TBD
+ * @since 2.0
  *
  * @param PMProEvents_Event[] $events The picker's events, newest start first.
  * @return PMProEvents_Event|null The event to show, or null if the list is empty.

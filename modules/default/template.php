@@ -148,7 +148,7 @@ function pmpro_events_get_event_summary_html( $event ) {
  * Icons are decorative and hidden from assistive technology; the text next to
  * each one carries the meaning.
  *
- * @since TBD
+ * @since 2.0
  *
  * @link https://feathericons.com/
  *
@@ -373,7 +373,7 @@ function pmpro_events_get_event_detail_rows( $event ) {
  * the event has passed or filled, for events without registration or a
  * capacity, and when the current user can't access the event.
  *
- * @since TBD
+ * @since 2.0
  *
  * @param PMProEvents_Event $event The event.
  * @return string The availability text, or an empty string.
@@ -663,7 +663,7 @@ function pmpro_events_get_register_form_html( $event ) {
  * check access. Callers must only show it to people
  * PMProEvents_Event::user_can_view_links() allows.
  *
- * @since TBD
+ * @since 2.0
  *
  * @param PMProEvents_Event $event The event.
  * @return string The markup, or an empty string when there are no links.
@@ -697,7 +697,7 @@ function pmpro_events_get_add_to_calendar_html( $event ) {
 /**
  * Build a status bubble for the card actions.
  *
- * @since TBD
+ * @since 2.0
  *
  * @param string $text  The status text.
  * @param string $style Optional. A PMPro tag style, such as success or alert.
@@ -718,7 +718,7 @@ function pmpro_events_get_status_tag_html( $text, $style = '', $icon = '' ) {
 /**
  * Get the screen reader note for links that open in a new tab.
  *
- * @since TBD
+ * @since 2.0
  *
  * @return string The markup.
  */

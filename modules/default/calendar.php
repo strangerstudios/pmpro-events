@@ -127,7 +127,7 @@ function pmpro_events_ics_fold( $line ) {
  * share one calendar: pmpro_events_get_ics_content() wraps a single event, and
  * a feed can loop over events and wrap them once.
  *
- * @since TBD
+ * @since 2.0
  *
  * @param PMProEvents_Event $event    The event.
  * @param int               $sequence Optional. The RFC 5545 SEQUENCE, the event's revision
@@ -209,7 +209,7 @@ function pmpro_events_get_ics_event_lines( $event, $sequence = 0 ) {
 	 * a calendar with other events, so this is the place to add per-event
 	 * properties.
 	 *
-	 * @since TBD
+	 * @since 2.0
 	 *
 	 * @param array             $lines    The unfolded VEVENT lines, starting with BEGIN:VEVENT.
 	 * @param PMProEvents_Event $event    The event.
@@ -272,7 +272,7 @@ function pmpro_events_get_ics_content( $event ) {
  *
  *     $ics .= pmpro_events_ics_implode( pmpro_events_get_ics_event_lines( $event ) );
  *
- * @since TBD
+ * @since 2.0
  *
  * @param array $lines The unfolded ICS lines.
  * @return string The ICS text, or an empty string when there are no lines.

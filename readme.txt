@@ -136,22 +136,12 @@ Please visit our premium support site at [https://www.paidmembershipspro.com](ht
 2. Event information is hidden on the site.
 
 == Changelog ==
-= 2.0 - 2026-07-31 =
-* FEATURE: Added a built-in events module with a native Events post type, edited through block editor sidebar panels for dates, timezone, location, and capacity.
-* FEATURE: Members can register for an event with one click. Registrations are stored in their own table with capacity limits, duplicate prevention, and cancellation.
-* FEATURE: Registered attendees can add an event to Google Calendar, Outlook 365, Outlook.com, or download an .ics file.
-* FEATURE: Added registration confirmation and cancellation emails for members, plus admin notification emails for both, all editable under Memberships > Email Templates.
-* FEATURE: Added an Events panel to the Edit Member screen listing all of a member's registrations.
-* FEATURE: Added an Events block and [pmpro_events] shortcode with a list view and a monthly calendar view. The list view can show each event's featured image. Restricted events are hidden when Paid Memberships Pro's "Filter searches and archives?" setting is enabled.
-* FEATURE: Added event categories for organizing events and scoping the Events block or shortcode to a series.
-* FEATURE: Added a My Events block and [pmpro_events_my_events] shortcode that list a member's upcoming events.
-* FEATURE: Added a Registrations admin page with a per-event registrant list and CSV export.
-* FEATURE: Added a settings page under Memberships > Events for enabling the built-in module and renaming "Event" throughout the plugin.
-* ENHANCEMENT: Administrators can add, cancel, reactivate, and delete registrations from the Registrations page. Adding a registration searches members as you type, showing each match's email and membership level.
-* ENHANCEMENT: The single event template now uses Paid Memberships Pro's card, button, and message styles, so events match the site's chosen style variation.
-* ENHANCEMENT: Added a block template for single events so block themes don't render post meta that doesn't apply to an event.
-* ENHANCEMENT: Added Start Date, Capacity, and Registrations columns to the Events admin list, with sorting by start date.
-* ENHANCEMENT: The built-in module stays off when updating from 1.x and while a supported third-party events plugin is active, since both use the same event URLs. It can be turned on under Memberships > Events.
+= 2.0 - 2026-12-07 =
+* FEATURE: Added a built-in Events module with an Event post type, one-click member registration, registration emails, Events and My Events blocks and shortcodes, a Registrations admin page with CSV export and a settings page. #80 (@kimcoleman)
+* ENHANCEMENT: Restricted events from The Events Calendar, Sugar Calendar and All-in-One Event Calendar now use the event-specific no-access message. #91 (@dparker1005)
+* BUG FIX: Fixed the level checkboxes being hidden on the parent event of an Events Calendar Pro recurring series. #93 (@dparker1005)
+* BUG FIX: Fixed Events Manager 7 repeating event occurrences getting the series' membership levels one save late, and occurrences keeping their levels after all levels were removed from the series. Sites using Events Manager 7 should re-save any restricted repeating events so their occurrences pick up the right levels. #94 (@dparker1005)
+* BUG FIX: Fixed MySQL errors when saving Events Manager 7 recurring events that have no occurrence posts. #95 (@dparker1005)
 
 = 1.6.2 - 2026-11-11 =
 * SECURITY: Restricted event details (description, venue, organizer, cost and tickets) are now hidden from non-members in The Events Calendar's REST APIs, structured data, iCal exports and calendar views. Thanks to @kta1kri for reporting. #86 (@dparker1005)
