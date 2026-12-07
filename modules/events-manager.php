@@ -345,6 +345,9 @@ function pmpro_events_events_manager_save_post_after_levels( $post_id ) {
 		// If the event had no levels before this save, leave any levels set on individual occurrences alone.
 		$wpdb->query( "DELETE FROM {$wpdb->pmpro_memberships_pages} WHERE page_id IN (" . implode( ',', array_map( 'intval', $saved['post_ids'] ) ) . ")" );
 	}
+
+	// Only sync once per save.
+	unset( $pmpro_events_em_saved_occurrences[ $post_id ], $pmpro_events_em_had_levels[ $post_id ] );
 }
 add_action( 'save_post', 'pmpro_events_events_manager_save_post_after_levels', 20000 );
 
