@@ -3,8 +3,8 @@
  *
  * A dynamic block rendered by pmpro_events_render_events(). The sidebar
  * picks the view shown first, whether visitors get a List/Calendar toggle,
- * caps how many events the list shows, and scopes either view to an event
- * category.
+ * caps how many events the list shows, and scopes either view to one or more
+ * event categories.
  */
 ( function ( blocks, blockEditor, components, data, element, serverSideRender, i18n ) {
 	var el = element.createElement;
@@ -65,13 +65,47 @@
 				} );
 			}, [] );
 
-			var categoryOptions = [
-				{ label: __( 'All categories', 'pmpro-events' ), value: '' },
-			].concat(
-				( categories || [] ).map( function ( term ) {
-					return { label: term.name, value: term.slug };
+			// Saved as comma-separated term IDs; older blocks may hold slugs.
+			var selected = ( props.attributes.category || '' )
+				.split( ',' )
+				.map( function ( value ) {
+					return value.trim();
 				} )
-			);
+				.filter( Boolean );
+
+			var isSelected = function ( term ) {
+				return (
+					selected.indexOf( String( term.id ) ) !== -1 ||
+					selected.indexOf( term.slug ) !== -1
+				);
+			};
+
+			var findTerm = function ( name ) {
+				return ( categories || [] ).find( function ( term ) {
+					return term.name === name;
+				} );
+			};
+
+			var categoryNames = ( categories || [] ).map( function ( term ) {
+				return term.name;
+			} );
+
+			var selectedNames = ( categories || [] )
+				.filter( isSelected )
+				.map( function ( term ) {
+					return term.name;
+				} );
+
+			var setCategories = function ( tokens ) {
+				var ids = [];
+				tokens.forEach( function ( token ) {
+					var term = findTerm( 'string' === typeof token ? token : token.value );
+					if ( term && ids.indexOf( term.id ) === -1 ) {
+						ids.push( term.id );
+					}
+				} );
+				props.setAttributes( { category: ids.join( ',' ) } );
+			};
 
 			var controls = el(
 				blockEditor.InspectorControls,
@@ -135,14 +169,19 @@
 								props.setAttributes( { showImages: showImages } );
 							},
 						} ),
-					categoryOptions.length > 1 &&
-						el( components.SelectControl, {
-							label: __( 'Category', 'pmpro-events' ),
-							value: props.attributes.category,
-							options: categoryOptions,
-							onChange: function ( category ) {
-								props.setAttributes( { category: category } );
+					categories &&
+						categories.length > 0 &&
+						el( components.FormTokenField, {
+							label: __( 'Categories', 'pmpro-events' ),
+							value: selectedNames,
+							suggestions: categoryNames,
+							onChange: setCategories,
+							__experimentalExpandOnFocus: true,
+							// Only existing categories can be added.
+							__experimentalValidateInput: function ( name ) {
+								return !! findTerm( name );
 							},
+							help: __( 'Leave empty to show every category.', 'pmpro-events' ),
 						} )
 				)
 			);
