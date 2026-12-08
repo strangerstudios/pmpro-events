@@ -80,14 +80,30 @@
 				);
 			};
 
-			var toggleCategory = function ( term, checked ) {
-				var ids = ( categories || [] )
-					.filter( function ( other ) {
-						return other.id === term.id ? checked : isSelected( other );
-					} )
-					.map( function ( other ) {
-						return other.id;
-					} );
+			var findTerm = function ( name ) {
+				return ( categories || [] ).find( function ( term ) {
+					return term.name === name;
+				} );
+			};
+
+			var categoryNames = ( categories || [] ).map( function ( term ) {
+				return term.name;
+			} );
+
+			var selectedNames = ( categories || [] )
+				.filter( isSelected )
+				.map( function ( term ) {
+					return term.name;
+				} );
+
+			var setCategories = function ( tokens ) {
+				var ids = [];
+				tokens.forEach( function ( token ) {
+					var term = findTerm( 'string' === typeof token ? token : token.value );
+					if ( term && ids.indexOf( term.id ) === -1 ) {
+						ids.push( term.id );
+					}
+				} );
 				props.setAttributes( { category: ids.join( ',' ) } );
 			};
 
@@ -155,23 +171,18 @@
 						} ),
 					categories &&
 						categories.length > 0 &&
-						el(
-							components.BaseControl,
-							{
-								label: __( 'Categories', 'pmpro-events' ),
-								help: __( 'Leave all unchecked to show every category.', 'pmpro-events' ),
+						el( components.FormTokenField, {
+							label: __( 'Categories', 'pmpro-events' ),
+							value: selectedNames,
+							suggestions: categoryNames,
+							onChange: setCategories,
+							__experimentalExpandOnFocus: true,
+							// Only existing categories can be added.
+							__experimentalValidateInput: function ( name ) {
+								return !! findTerm( name );
 							},
-							categories.map( function ( term ) {
-								return el( components.CheckboxControl, {
-									key: term.id,
-									label: term.name,
-									checked: isSelected( term ),
-									onChange: function ( checked ) {
-										toggleCategory( term, checked );
-									},
-								} );
-							} )
-						)
+							help: __( 'Leave empty to show every category.', 'pmpro-events' ),
+						} )
 				)
 			);
 
