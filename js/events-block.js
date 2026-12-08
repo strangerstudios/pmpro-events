@@ -3,8 +3,8 @@
  *
  * A dynamic block rendered by pmpro_events_render_events(). The sidebar
  * picks the view shown first, whether visitors get a List/Calendar toggle,
- * caps how many events the list shows, and scopes either view to an event
- * category.
+ * caps how many events the list shows, and scopes either view to one or more
+ * event categories.
  */
 ( function ( blocks, blockEditor, components, data, element, serverSideRender, i18n ) {
 	var el = element.createElement;
@@ -65,13 +65,31 @@
 				} );
 			}, [] );
 
-			var categoryOptions = [
-				{ label: __( 'All categories', 'pmpro-events' ), value: '' },
-			].concat(
-				( categories || [] ).map( function ( term ) {
-					return { label: term.name, value: term.slug };
+			// Saved as comma-separated term IDs; older blocks may hold slugs.
+			var selected = ( props.attributes.category || '' )
+				.split( ',' )
+				.map( function ( value ) {
+					return value.trim();
 				} )
-			);
+				.filter( Boolean );
+
+			var isSelected = function ( term ) {
+				return (
+					selected.indexOf( String( term.id ) ) !== -1 ||
+					selected.indexOf( term.slug ) !== -1
+				);
+			};
+
+			var toggleCategory = function ( term, checked ) {
+				var ids = ( categories || [] )
+					.filter( function ( other ) {
+						return other.id === term.id ? checked : isSelected( other );
+					} )
+					.map( function ( other ) {
+						return other.id;
+					} );
+				props.setAttributes( { category: ids.join( ',' ) } );
+			};
 
 			var controls = el(
 				blockEditor.InspectorControls,
@@ -135,15 +153,25 @@
 								props.setAttributes( { showImages: showImages } );
 							},
 						} ),
-					categoryOptions.length > 1 &&
-						el( components.SelectControl, {
-							label: __( 'Category', 'pmpro-events' ),
-							value: props.attributes.category,
-							options: categoryOptions,
-							onChange: function ( category ) {
-								props.setAttributes( { category: category } );
+					categories &&
+						categories.length > 0 &&
+						el(
+							components.BaseControl,
+							{
+								label: __( 'Categories', 'pmpro-events' ),
+								help: __( 'Leave all unchecked to show every category.', 'pmpro-events' ),
 							},
-						} )
+							categories.map( function ( term ) {
+								return el( components.CheckboxControl, {
+									key: term.id,
+									label: term.name,
+									checked: isSelected( term ),
+									onChange: function ( checked ) {
+										toggleCategory( term, checked );
+									},
+								} );
+							} )
+						)
 				)
 			);
 

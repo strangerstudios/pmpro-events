@@ -158,7 +158,7 @@ function pmpro_events_render_events( $attributes ) {
 
 	$limit = isset( $attributes['limit'] ) ? max( 1, (int) $attributes['limit'] ) : 10;
 
-	// Comma-separated slugs, so the shortcode can cover multiple categories.
+	// Comma-separated term IDs and/or slugs.
 	$category = isset( $attributes['category'] ) ? array_filter( array_map( 'trim', explode( ',', (string) $attributes['category'] ) ) ) : array();
 
 	$title = pmpro_events_resolve_block_title(
@@ -288,7 +288,7 @@ function pmpro_events_filter_hidden_events( $events ) {
  * @since 2.0
  *
  * @param int      $limit       The number of events to show.
- * @param string[] $category    Optional category slugs to limit the list to.
+ * @param string[] $category    Optional category IDs or slugs to limit the list to.
  * @param bool     $show_images Optional. Whether to show each event's featured image. Default false. Since TBD.
  * @return string The markup.
  */
@@ -305,9 +305,15 @@ function pmpro_events_get_events_list_html( $limit, $category = array(), $show_i
 
 	if ( empty( $events ) ) {
 		$label = pmpro_events_get_label( 'plural_lowercase' );
-		$term  = 1 === count( $category ) ? get_term_by( 'slug', reset( $category ), PMProEvents_Event::TAXONOMY ) : false;
+		$term  = false;
+		if ( 1 === count( $category ) ) {
+			$value = reset( $category );
+			$term  = ctype_digit( $value )
+				? get_term( (int) $value, PMProEvents_Event::TAXONOMY )
+				: get_term_by( 'slug', $value, PMProEvents_Event::TAXONOMY );
+		}
 
-		if ( $term ) {
+		if ( $term instanceof WP_Term ) {
 			/* translators: %1$s: the plural event label, lowercased, e.g. "events". %2$s: the category name. */
 			$message = sprintf( __( 'There are no upcoming %1$s in the %2$s category.', 'pmpro-events' ), $label, $term->name );
 		} elseif ( ! empty( $category ) ) {
@@ -324,7 +330,7 @@ function pmpro_events_get_events_list_html( $limit, $category = array(), $show_i
 		 * @since TBD
 		 *
 		 * @param string   $message  The message. Plain text; escaped with esc_html() on output.
-		 * @param string[] $category The category slugs the list is limited to, if any.
+		 * @param string[] $category The category IDs or slugs the list is limited to, if any.
 		 */
 		$message = apply_filters( 'pmpro_events_list_empty_message', $message, $category );
 
@@ -505,7 +511,7 @@ function pmpro_events_get_calendar_month() {
  *
  * @since 2.0
  *
- * @param string[] $category Optional category slugs to limit the calendar to.
+ * @param string[] $category Optional category IDs or slugs to limit the calendar to.
  * @param string   $anchor   Optional. The id of the block, so month links land back on it.
  * @return string The markup.
  */
