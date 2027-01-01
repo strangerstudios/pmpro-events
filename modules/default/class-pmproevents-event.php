@@ -118,7 +118,8 @@ class PMProEvents_Event {
 	 *     @type string          $timeframe   'upcoming', 'past', or 'all'. Default 'all'.
 	 *     @type string          $month       Limit to events starting in a month, as 'YYYY-MM'.
 	 *                                        Compared against the event's own local date.
-	 *     @type string|string[] $category    Limit to one or more event category slugs.
+	 *     @type string|string[] $category    Limit to one or more event categories, by term ID or slug.
+	 *                                        All-digit values are treated as term IDs.
 	 *     @type int             $limit       Number of events to return. 0 for all. Default 0.
 	 *     @type string          $order       'ASC' or 'DESC'. Default 'ASC'.
 	 *     @type string          $post_status Post status to query. Default 'publish'.
@@ -203,13 +204,34 @@ class PMProEvents_Event {
 		}
 
 		if ( ! empty( $args['category'] ) ) {
-			$query_args['tax_query'] = array(
-				array(
+			$ids   = array();
+			$slugs = array();
+			foreach ( (array) $args['category'] as $term ) {
+				$term = trim( (string) $term );
+				if ( ctype_digit( $term ) ) {
+					$ids[] = (int) $term;
+				} elseif ( '' !== $term ) {
+					$slugs[] = sanitize_title( $term );
+				}
+			}
+
+			$tax_query = array( 'relation' => 'OR' );
+			if ( ! empty( $ids ) ) {
+				$tax_query[] = array(
+					'taxonomy' => self::TAXONOMY,
+					'field'    => 'term_id',
+					'terms'    => $ids,
+				);
+			}
+			if ( ! empty( $slugs ) ) {
+				$tax_query[] = array(
 					'taxonomy' => self::TAXONOMY,
 					'field'    => 'slug',
-					'terms'    => array_map( 'sanitize_title', (array) $args['category'] ),
-				),
-			);
+					'terms'    => $slugs,
+				);
+			}
+
+			$query_args['tax_query'] = $tax_query;
 		}
 
 		/**
