@@ -28,6 +28,25 @@ function pmpro_events_admin_menu() {
 add_action( 'admin_menu', 'pmpro_events_admin_menu', 20 );
 
 /**
+ * Add a link to the plugin action links.
+ *
+ * @since TBD
+ *
+ * @param array $links The existing plugin action links.
+ * @return array The updated plugin action links.
+ */
+function pmpro_events_plugin_action_links( $links ) {
+	if ( defined( 'PMPRO_VERSION' ) && current_user_can( 'manage_options' ) ) {
+		$new_links = array(
+			'<a href="' . esc_url( admin_url( 'admin.php?page=pmpro-events-settings' ) ) . '">' . esc_html__( 'Settings', 'pmpro-events' ) . '</a>',
+		);
+		$links = array_merge( $new_links, $links );
+	}
+	return $links;
+}
+add_filter( 'plugin_action_links_' . PMPRO_EVENTS_BASENAME, 'pmpro_events_plugin_action_links' );
+
+/**
  * Save the settings page.
  *
  * @since 2.0
